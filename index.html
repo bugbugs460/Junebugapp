@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JUNEBUG - Real People. Real Voices. Real Videos. No AI.</title>
+<style>
+    * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #0B0B0B;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding-bottom: 105px;
+  }
+
+  body.light {
+    background: #F5F5F5;
+    color: #111;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    background: #0B0B0B;
+    z-index: 10;
+  }
+
+  body.light .top {
+    background: #F5F5F5;
+  }
+
+  .auth-logo-wrap {
+    text-align: center;
+    margin: 20px 0 10px;
+  }
+
+  .top h1 {
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .top small {
+    color: #888;
+    font-size: 11px;
+  }
+
+  .top-search {
+    width: 38px;
+    height: 38px;
+    background: #1A1A1A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .stories {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 12px 16px;
+  }
+
+  .story {
+    flex: 0 0 auto;
+    text-align: center;
+    width: 64px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .story-circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2.5px solid #FFD400;
+    overflow: hidden;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin: 0 auto;
+  }
+
+  .story-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .plus {
+    position: absolute;
+    bottom: 16px;
+    right: 2px;
+    background: #FFD400;
+    color: black;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 20px;
+    border: 2px solid #0B0B0B;
+  }
+
+  .story span {
+    font-size: 11px;
+    color: #ddd;
+  }
+
+  .post-box {
+    background: #161616;
+    margin: 12px 16px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  body.light .post-box,
+  body.light .feed-card,
+  body.light .msg-item,
+  body.light .reel-card,
+  body.light .live-card {
+    background: white;
+    color: #111;
+  }
+
+  .post-box input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    border: none;
+    padding: 13px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 15px;
+    width: 100%;
+    margin-top: 8px;
+    cursor: pointer;
+  }
+
+  .yellow {
+    background: #FFD400;
+    color: black;
+  }
+
+  .red {
+    background: #ff3b30;
+    color: white;
+  }
+
+  .gray {
+    background: #2a2a2a;
+    color: white;
+  }
+
+  .feed-card {
+    background: #161616;
+    margin: 12px 16px;
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .feed-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .feed-ava {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .feed-ava img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-el {
+    width: 100%;
+    border-radius: 16px;
+    margin-top: 10px;
+    background: black;
+  }
+
+  .feed-img {
+    width: 100%;
+    border-radius: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+
+  .react-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    color: #aaa;
+    font-size: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .react-row button {
+    background: none;
+    border: none;
+    color: #ddd;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .tabbar {
+    position: fixed;
+    bottom: 14px;
+    left: 16px;
+    right: 16px;
+    background: rgba(30, 30, 30, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 30px;
+    z-index: 200;
+  }
+
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 20px;
+    min-width: 52px;
+  }
+
+  .tab-item span:first-child {
+    font-size: 20px;
+  }
+
+  .tab-item span:last-child {
+    font-size: 10px;
+    font-weight: 700;
+    color: #888;
+  }
+
+  .tab-item.active {
+    background: #FFD400;
+  }
+
+  .tab-item.active span {
+    color: black !important;
+  }
+
+  .plus-btn {
+    width: 52px;
+    height: 52px;
+    background: #FFD400;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: 28px;
+    font-weight: 900;
+    border: 3px solid #0B0B0B;
+    margin-top: -30px;
+    cursor: pointer;
+  }
+
+  .page {
+    display: none;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  .msg-item {
+    background: #161616;
+    margin: 10px 16px;
+    padding: 14px;
+    border-radius: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .msg-ava {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .msg-ava img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .msg-input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  .profile-header {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    align-items: center;
+  }
+
+  .profile-ava {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px #FFD400;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .profile-ava img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .profile-ava.gold {
+    border: 3px solid #FFD400;
+  }
+
+  .profile-ava.owner {
+    border: 3px solid gold;
+    box-shadow: 0 0 25px gold;
+  }
+
+  .profile-stats {
+    display: flex;
+    gap: 18px;
+    text-align: center;
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  .profile-stats b {
+    font-size: 17px;
+    display: block;
+  }
+
+  .profile-stats span {
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  .profile-bio {
+    padding: 0 16px;
+  }
+
+  .profile-btns {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .profile-btns button {
+    flex: 1;
+    background: #1E1E1E;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  .profile-tabs {
+    display: flex;
+    border-top: 1px solid #2A2A2A;
+    border-bottom: 1px solid #2A2A2A;
+    margin-top: 8px;
+  }
+
+  .profile-tabs div {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+    color: #888;
+    cursor: pointer;
+  }
+
+  .profile-tabs .active {
+    color: white;
+    border-bottom: 2px solid #FFD400;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .grid-item {
+    aspect-ratio: 1;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #chirpViewer {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #1a1a1a;
+    border-radius: 24px 24px 0 0;
+    padding: 20px;
+    z-index: 150;
+    max-height: 82vh;
+    overflow-y: auto;
+  }
+
+  #chirpOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 149;
+  }
+
+  #sheet,
+  #giftPicker,
+  #actionSheet,
+  #reportSheet,
+  #liveSettingsSheet,
+  #forgotSheet,
+  #changeNameSheet,
+  #chatOptionsSheet,
+  #postViewer,
+  #userProfileViewer,
+  #goldSheet,
+  #editProfileSheet {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #1a1a1a;
+    border-radius: 24px 24px 0 0;
+    padding: 20px;
+    z-index: 300;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  #postViewer,
+  #userProfileViewer {
+    top: 0;
+    border-radius: 0;
+    z-index: 320;
+    padding: 16px;
+  }
+
+  #overlay,
+  #giftOverlay,
+  #actionOverlay,
+  #forgotOverlay,
+  #chatOptionsOverlay,
+  #goldOverlay,
+  #editProfileOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 299;
+  }
+
+  #creator {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #111;
+    z-index: 101;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  #storyViewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 102;
+    text-align: center;
+  }
+
+  #storyViewer img {
+    width: 100%;
+    height: 65vh;
+    object-fit: cover;
+  }
+
+  #storyBar {
+    height: 4px;
+    background: #333;
+    margin: 10px;
+  }
+
+  #storyFill {
+    height: 100%;
+    background: #FFD400;
+    width: 0%;
+  }
+
+  #photoPreview {
+    width: 100%;
+    border-radius: 16px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .music-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+
+  .music-chip {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .music-chip.active {
+    background: #FFD400;
+    color: black;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  .auth-box {
+    background: #161616;
+    margin: 16px;
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .auth-box h2 {
+    text-align: center;
+    margin: 0;
+  }
+
+  .auth-box p {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #FFD400;
+    color: black;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 8px;
+    margin-left: 4px;
+  }
+
+  .live-card {
+    background: #161616;
+    margin: 12px 16px;
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .reel-card {
+    background: #161616;
+    margin: 12px 16px;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .edit-ava-preview {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .edit-ava-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .small-muted {
+    color: #888;
+    font-size: 12px;
+  }
+
+  .flex-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .flex-1 {
+    flex: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= JUNEBUG ICON TEMPLATE ================= -->
+<!-- This is the glowing yellow bug. It is used everywhere. -->
+<!-- Do not delete this template. -->
+<template id="junebug-icon-template">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFE600" />
+        <stop offset="45%" stop-color="#FFD400" />
+        <stop offset="100%" stop-color="#FFD400" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFE600" />
+        <stop offset="100%" stop-color="#FFAA00" />
+      </linearGradient>
+    </defs>
+    <rect width="200" height="200" rx="44" fill="#0A0A0A" />
+    <circle cx="100" cy="100" r="78" fill="url(#glow)" opacity="0.55" />
+    <circle cx="100" cy="100" r="58" fill="#FFD400" opacity="0.18" />
+    <ellipse cx="100" cy="118" rx="42" ry="48" fill="url(#body)" stroke="#7A5200" stroke-width="3" />
+    <path d="M100 70 L100 166" stroke="#7A5200" stroke-width="4" stroke-linecap="round" />
+    <path d="M74 92 Q100 105 126 92" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M72 122 Q100 135 128 122" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <circle cx="100" cy="68" r="22" fill="url(#body)" stroke="#7A5200" stroke-width="3" />
+    <circle cx="92" cy="65" r="6" fill="#111" />
+    <circle cx="108" cy="65" r="6" fill="#111" />
+    <circle cx="93.5" cy="63.5" r="2" fill="white" />
+    <circle cx="109.5" cy="63.5" r="2" fill="white" />
+    <path d="M88 52 Q100 38 112 52" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M78 42 Q70 30 62 28" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M122 42 Q130 30 138 28" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M62 90 Q42 82 38 68" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M138 90 Q158 82 162 68" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M60 125 Q42 128 34 140" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M140 125 Q158 128 166 140" stroke="#7A5200" stroke-width="3" fill="none" stroke-linecap="round" />
+    <ellipse cx="100" cy="142" rx="26" ry="16" fill="#FFF7A0" opacity="0.95" />
+  </svg>
+</template>
+
+<!-- ================= AUTH PAGE ================= -->
+<div id="authPage">
+  <div class="auth-logo-wrap">
+    <span class="junebug-icon" data-size="110"></span>
+  </div>
+  <h1 style="text-align:center;margin:0;font-size:32px;letter-spacing:2px">JUNEBUG</h1>
+  <p style="text-align:center;color:#aaa;margin:6px 0 0">
+    Real People. Real Voices. Real Videos. No AI.
+  </p>
+
+  <!-- SIGN UP -->
+  <div class="auth-box" id="signupBox">
+    <h2>Create Account</h2>
+    <input id="suName" placeholder="Full Name" />
+    <input id="suUser" placeholder="Username" />
+    <input id="suEmail" placeholder="Gmail / Email" />
+    <input id="suPass" type="password" placeholder="Passcode" />
+    <input id="suOwnerCode" placeholder="Owner Code (only for Owner)" />
+    <button class="btn yellow" onclick="signup()">Sign Up for Junebug →</button>
+    <p style="margin-top:12px">
+      Already have account?
+      <a href="#" onclick="showLogin();return false" style="color:#FFD400">Login</a>
+    </p>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="auth-box" id="loginBox" style="display:none">
+    <h2>Welcome Back</h2>
+    <input id="liUser" placeholder="Username or Email" />
+    <input id="liPass" type="password" placeholder="Passcode" />
+    <button class="btn yellow" onclick="login()">Login →</button>
+    <p style="margin-top:12px">
+      <a href="#" onclick="forgot();return false" style="color:#FFD400">Forgot Passcode?</a>
+      •
+      <a href="#" onclick="showSignup();return false" style="color:#FFD400">Create Account</a>
+    </p>
+  </div>
+
+  <div style="text-align:center;color:#666;font-size:11px;padding:0 20px 20px">
+    By joining you agree: No AI content. Real voice only. Be kind. Junebug is for real people.
+  </div>
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="app" style="display:none">
+
+  <!-- TOP BAR -->
+  <div class="top">
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="junebug-icon" data-size="38"></span>
+      <div>
+        <h1>JUNEBUG</h1>
+        <small>Real People • No AI</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="top-search" onclick="toggleTheme()">🌙</div>
+      <div class="top-search" onclick="showPage('searchPage')">🔍</div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="homePage" class="page active">
+    <div class="stories" id="stories"></div>
+    <div class="post-box">
+      <input type="text" id="postText" placeholder="What's real today? (No AI, just you)" />
+      <input type="file" id="postFile" accept="image/*,video/*,audio/*" onchange="previewPostFile(this)" />
+      <img id="photoPreview" />
+      <div style="display:flex;gap:8px">
+        <button class="btn yellow" style="flex:1" onclick="createPost()">Post</button>
+        <button class="btn gray" style="flex:1" onclick="openCreator()">🎬 Create</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn gray" onclick="goLive()">🔴 Go Live</button>
+        <button class="btn gray" onclick="showPage('reelsPage')">🎞️ Reels</button>
+      </div>
+    </div>
+    <div id="feed"></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div id="searchPage" class="page">
+    <div style="padding:16px">
+      <input id="searchInput" placeholder="Search people, posts, music..." oninput="doSearch()" />
+      <div id="searchResults" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- REELS -->
+  <div id="reelsPage" class="page">
+    <div id="reelsFeed" style="padding:4px 0"></div>
+  </div>
+
+  <!-- LIVE -->
+  <div id="livePage" class="page">
+    <div id="liveList"></div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div id="messagesPage" class="page">
+    <div style="padding:16px">
+      <h3 style="margin:0">Messages</h3>
+      <input placeholder="Search chats..." oninput="searchChats(this.value)" />
+    </div>
+    <div id="chatList"></div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div id="notificationsPage" class="page">
+    <div id="notifList" style="padding:16px"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profilePage" class="page">
+    <div id="profileView"></div>
+    <div id="profilePosts" class="grid"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settingsPage" class="page">
+    <div style="padding:16px">
+      <h3>Settings</h3>
+      <button class="btn gray" onclick="toggleTheme()">Toggle Dark / Light</button>
+      <button class="btn gray" onclick="buyGold()">👑 Get Gold</button>
+      <button class="btn red" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM TAB BAR -->
+  <div class="tabbar">
+    <div class="tab-item active" onclick="showPage('homePage',this)">
+      <span>🏠</span><span>Home</span>
+    </div>
+    <div class="tab-item" onclick="showPage('searchPage',this)">
+      <span>🔍</span><span>Search</span>
+    </div>
+    <div class="plus-btn" onclick="openCreator()">+</div>
+    <div class="tab-item" onclick="showPage('messagesPage',this)">
+      <span>💬</span><span>Chats</span>
+    </div>
+    <div class="tab-item" onclick="showPage('profilePage',this)">
+      <span>👤</span><span>Profile</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CREATOR ================= -->
+<div id="creator">
+  <h2>🎬 Create</h2>
+  <textarea id="creatorText" placeholder="Write something real..." rows="3" style="background:#222;color:white;border:none;border-radius:14px;padding:12px"></textarea>
+  <input type="file" id="creatorFile" accept="image/*,video/*,audio/*" />
+  <div class="music-row" id="musicRow"></div>
+  <button class="btn yellow" onclick="postFromCreator()">Post to Junebug</button>
+  <button class="btn gray" onclick="closeCreator()">Close</button>
+</div>
+
+<!-- ================= STORY VIEWER ================= -->
+<div id="storyViewer">
+  <div id="storyBar"><div id="storyFill"></div></div>
+  <img id="storyImg" />
+  <h3 id="storyUser"></h3>
+  <p id="storyText"></p>
+  <button class="btn yellow" onclick="closeStory()">Close Story</button>
+</div>
+
+<!-- ================= OVERLAYS / SHEETS ================= -->
+<div id="chirpOverlay" onclick="closeChirp()"></div>
+<div id="chirpViewer"></div>
+<div id="overlay" onclick="closeSheet()"></div>
+<div id="sheet"></div>
+<div id="giftOverlay" onclick="closeGift()"></div>
+<div id="giftPicker"></div>
+<div id="actionOverlay" onclick="closeAction()"></div>
+<div id="actionSheet"></div>
+<div id="forgotOverlay" onclick="closeForgot()"></div>
+<div id="forgotSheet"></div>
+<div id="goldOverlay" onclick="closeGold()"></div>
+<div id="goldSheet"></div>
+<div id="chatOptionsOverlay" onclick="closeChatOptions()"></div>
+<div id="chatOptionsSheet"></div>
+<div id="editProfileOverlay" onclick="closeEditProfile()"></div>
+<div id="editProfileSheet"></div>
+<div id="postViewer"></div>
+<div id="userProfileViewer"></div>
+
+<script>
+  // ============================================================
+  // JUNEBUG APP LOGIC
+  // ============================================================
+  // - Owner code
+  // - Users saved in localStorage
+  // - Posts saved in localStorage
+  // - Chats saved in localStorage
+  // - Stories saved in localStorage
+  // - Profile photo change - any real photo
+  // - Gold badge
+  // ============================================================
+
+  const OWNER_SECRET_CODE = "bugbug//cadet//23$";
+
+  const ICON_SVG = document.getElementById('junebug-icon-template').innerHTML;
+
+  function renderIcons() {
+    document.querySelectorAll('.junebug-icon').forEach(function(el) {
+      let s = el.getAttribute('data-size') || 38;
+      let inner = ICON_SVG.split('<svg')[1].split('>')[1].replace('</svg>', '');
+      el.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 200" style="border-radius:' + (s > 50 ? 28 : 12) + 'px;display:block">' + inner + '</svg>';
+    });
+  }
+
+  function iconHTML(size) {
+    let inner = ICON_SVG.split('<svg')[1].split('>')[1].replace('</svg>', '');
+    return '<svg width="' + (size || 40) + '" height="' + (size || 40) + '" viewBox="0 0 200 200">' + inner + '</svg>';
+  }
+
+  // ---------- STORAGE ----------
+  let users = JSON.parse(localStorage.getItem('junebug_users') || '[]');
+  let posts = JSON.parse(localStorage.getItem('junebug_posts') || '[]');
+  let current = null;
+  let chats = JSON.parse(localStorage.getItem('junebug_chats') || '{}');
+  let storiesData = JSON.parse(localStorage.getItem('junebug_stories') || '[]');
+
+  // ---------- DEFAULT WELCOME POST ----------
+  if (posts.length === 0) {
+    posts = [
+      {
+        id: 1,
+        user: 'junebug',
+        name: 'Junebug',
+        text: 'Welcome to JUNEBUG! Real People. Real Voices. Real Videos. No AI. Post your first real moment!',
+        likes: 128,
+        comments: [
+          { user: 'junebug', text: 'Drop a real voice note below!' }
+        ],
+        time: 'Just now',
+        type: 'text',
+        isOwner: true
+      }
+    ];
+    save();
+  }
+
+  function save() {
+    localStorage.setItem('junebug_users', JSON.stringify(users));
+    localStorage.setItem('junebug_posts', JSON.stringify(posts));
+    localStorage.setItem('junebug_chats', JSON.stringify(chats));
+    localStorage.setItem('junebug_stories', JSON.stringify(storiesData));
+  }
+
+  // ---------- AUTH ----------
+  function showSignup() {
+    document.getElementById('signupBox').style.display = 'block';
+    document.getElementById('loginBox').style.display = 'none';
+  }
+
+  function showLogin() {
+    document.getElementById('signupBox').style.display = 'none';
+    document.getElementById('loginBox').style.display = 'block';
+  }
+
+  function signup() {
+    let n = document.getElementById('suName').value.trim();
+    let u = document.getElementById('suUser').value.trim().toLowerCase();
+    let e = document.getElementById('suEmail').value.trim().toLowerCase();
+    let p = document.getElementById('suPass').value;
+    let code = document.getElementById('suOwnerCode').value.trim();
+
+    if (!n || !u || !e || !p) {
+      alert('Fill in name, username, email and passcode');
+      return;
+    }
+
+    if (users.find(function(x) { return x.user === u; })) {
+      alert('Username taken, try another');
+      return;
+    }
+
+    let isOwner = (code === OWNER_SECRET_CODE);
+
+    let user = {
+      name: n,
+      user: u,
+      email: e,
+      pass: p,
+      isOwner: isOwner,
+      isGold: isOwner,
+      bio: isOwner ? '👑 OWNER of JUNEBUG • Real People. No AI.' : 'Real person. No AI. 🌟',
+      followers: isOwner ? 9999 : 0,
+      following: 0,
+      verified: isOwner,
+      photo: ''
+    };
+
+    users.push(user);
+    current = user;
+    save();
+    enterApp();
+
+    if (isOwner) {
+      alert('Welcome OWNER! You are now Junebug 👑🪲');
+    } else {
+      alert('Welcome to Junebug, ' + n + '! 🎉');
+    }
+  }
+
+  function login() {
+    let u = document.getElementById('liUser').value.trim().toLowerCase();
+    let p = document.getElementById('liPass').value;
+    let f = users.find(function(x) { return (x.user === u || x.email === u) && x.pass === p; });
+    if (!f) {
+      alert('Wrong username or passcode');
+      return;
+    }
+    current = f;
+    enterApp();
+  }
+
+  function forgot() {
+    let e = prompt('Enter your email to reset:');
+    if (!e) return;
+    let f = users.find(function(x) { return x.email === e.toLowerCase(); });
+    if (!f) {
+      alert('No account with that email');
+      return;
+    }
+    let np = prompt('Enter new passcode:');
+    if (!np) return;
+    f.pass = np;
+    save();
+    alert('Passcode changed! Login now.');
+  }
+
+  function logout() {
+    current = null;
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('authPage').style.display = 'block';
+    showLogin();
+  }
+
+  function enterApp() {
+    document.getElementById('authPage').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    renderIcons();
+    renderStories();
+    renderFeed();
+    renderProfile();
+    renderChats();
+    renderReels();
+    renderLive();
+    renderMusic();
+  }
+
+  // ---------- NAV ----------
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+    if (el) {
+      document.querySelectorAll('.tab-item').forEach(function(t) {
+        t.classList.remove('active');
+      });
+      el.classList.add('active');
+    }
+    if (id === 'profilePage') {
+      renderProfile();
+    }
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+  }
+
+  // ---------- AVATARS ----------
+  function getAvatar(userObj, size) {
+    if (userObj && userObj.photo) {
+      return '<img src="' + userObj.photo + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+    }
+    if (userObj && userObj.isOwner) {
+      return iconHTML(size || 40);
+    }
+    return '👤';
+  }
+
+  function getUserByName(username) {
+    return users.find(function(x) { return x.user === username; });
+  }
+
+  // ---------- STORIES ----------
+  function renderStories() {
+    let h = '';
+    h += '<div class="story" onclick="addStory()">';
+    h += '<div class="story-circle">';
+    if (current.photo) {
+      h += '<img src="' + current.photo + '">';
+    } else {
+      h += iconHTML(58);
+    }
+    h += '</div>';
+    h += '<div class="plus">+</div>';
+    h += '<span>Your Story</span>';
+    h += '</div>';
+
+    storiesData.forEach(function(s) {
+      let su = getUserByName(s.user);
+      h += '<div class="story" onclick="viewStory(' + s.id + ')">';
+      h += '<div class="story-circle">';
+      if (su && su.photo) {
+        h += '<img src="' + su.photo + '">';
+      } else {
+        h += '🎵';
+      }
+      h += '</div>';
+      h += '<span>' + s.user + '</span>';
+      h += '</div>';
+    });
+
+    document.getElementById('stories').innerHTML = h;
+  }
+
+  function addStory() {
+    let t = prompt('What is your story? (text)');
+    if (!t) return;
+    storiesData.unshift({ id: Date.now(), user: current.user, text: t, img: '' });
+    save();
+    renderStories();
+  }
+
+  function viewStory(id) {
+    let s = storiesData.find(function(x) { return x.id === id; });
+    if (!s) return;
+    document.getElementById('storyUser').innerText = '@' + s.user;
+    document.getElementById('storyText').innerText = s.text;
+    document.getElementById('storyImg').style.display = 'none';
+    document.getElementById('storyViewer').style.display = 'block';
+    document.getElementById('storyFill').style.width = '100%';
+  }
+
+  function closeStory() {
+    document.getElementById('storyViewer').style.display = 'none';
+  }
+
+  // ---------- POSTS ----------
+  function previewPostFile(inp) {
+    if (inp.files[0]) {
+      let r = new FileReader();
+      r.onload = function(e) {
+        document.getElementById('photoPreview').src = e.target.result;
+        document.getElementById('photoPreview').style.display = 'block';
+        document.getElementById('photoPreview').dataset.data = e.target.result;
+      };
+      r.readAsDataURL(inp.files[0]);
+    }
+  }
+
+  function createPost() {
+    let t = document.getElementById('postText').value.trim();
+    let img = document.getElementById('photoPreview').dataset.data || '';
+    if (!t && !img) {
+      alert('Write something or add a photo/video');
+      return;
+    }
+    posts.unshift({
+      id: Date.now(),
+      user: current.user,
+      name: current.name,
+      text: t,
+      img: img,
+      likes: 0,
+      comments: [],
+      time: 'Just now',
+      type: img ? 'image' : 'text',
+      isOwner: current.isOwner
+    });
+    document.getElementById('postText').value = '';
+    document.getElementById('photoPreview').style.display = 'none';
+    document.getElementById('photoPreview').dataset.data = '';
+    save();
+    renderFeed();
+    alert('Posted! 🎉');
+  }
+
+  function renderFeed() {
+    let h = '';
+    posts.forEach(function(p) {
+      let pu = getUserByName(p.user);
+      h += '<div class="feed-card">';
+      h += '<div class="feed-head">';
+      h += '<div class="feed-ava" onclick="viewUser(\'' + p.user + '\')">' + getAvatar(pu, 40) + '</div>';
+      h += '<div style="flex:1"><b>' + p.name + '</b>';
+      if (p.isOwner) {
+        h += '<span class="badge">👑 OWNER</span>';
+      }
+      h += '<br><small style="color:#888">@' + p.user + ' • ' + p.time + '</small></div>';
+      h += '<button style="background:none;border:none;color:#888;font-size:20px" onclick="postActions(' + p.id + ')">⋯</button>';
+      h += '</div>';
+      h += '<p>' + (p.text || '') + '</p>';
+      if (p.img) {
+        h += '<img class="feed-img" src="' + p.img + '" onclick="openPost(' + p.id + ')">';
+      }
+      h += '<div class="react-row">';
+      h += '<button onclick="likePost(' + p.id + ',this)">❤️ ' + p.likes + '</button>';
+      h += '<button onclick="openPost(' + p.id + ')">💬 ' + (p.comments.length || 0) + '</button>';
+      h += '<button onclick="sharePost(' + p.id + ')">🔁 Share</button>';
+      h += '<button onclick="openGift(' + p.id + ')">🎁 Gift</button>';
+      h += '<button onclick="reportPost(' + p.id + ')">🚩</button>';
+      h += '</div>';
+      h += '</div>';
+    });
+    if (!h) {
+      h = '<p style="text-align:center;color:#888">No posts yet. Be first!</p>';
+    }
+    document.getElementById('feed').innerHTML = h;
+  }
+
+  function likePost(id, btn) {
+    let p = posts.find(function(x) { return x.id === id; });
+    p.likes++;
+    save();
+    renderFeed();
+  }
+
+  function openPost(id) {
+    let p = posts.find(function(x) { return x.id === id; });
+    let c = p.comments.map(function(cm) {
+      return '<p><b>@' + cm.user + '</b> ' + cm.text + '</p>';
+    }).join('');
+    let html = '';
+    html += '<button class="btn gray" onclick="closePost()">← Back</button>';
+    html += '<div class="feed-card"><b>' + p.name + '</b><p>' + (p.text || '') + '</p>';
+    if (p.img) {
+      html += '<img class="feed-img" src="' + p.img + '">';
+    }
+    html += '</div>';
+    html += '<h3>Comments</h3>' + c;
+    html += '<input id="commentInput" placeholder="Add a real comment...">';
+    html += '<button class="btn yellow" onclick="addComment(' + id + ')">Comment</button>';
+    document.getElementById('postViewer').innerHTML = html;
+    document.getElementById('postViewer').style.display = 'block';
+  }
+
+  function closePost() {
+    document.getElementById('postViewer').style.display = 'none';
+    renderFeed();
+  }
+
+  function addComment(id) {
+    let t = document.getElementById('commentInput').value.trim();
+    if (!t) return;
+    let p = posts.find(function(x) { return x.id === id; });
+    p.comments.push({ user: current.user, text: t });
+    save();
+    openPost(id);
+  }
+
+  function sharePost(id) {
+    alert('Link copied! Share Junebug with friends 📲');
+  }
+
+  function postActions(id) {
+    let html = '';
+    html += '<h3>Post Options</h3>';
+    html += '<button class="btn gray" onclick="closeAction()">Save Post</button>';
+    html += '<button class="btn gray" onclick="closeAction()">Copy Link</button>';
+    html += '<button class="btn red" onclick="reportPost(' + id + ')">Report</button>';
+    html += '<button class="btn gray" onclick="closeAction()">Cancel</button>';
+    document.getElementById('actionSheet').innerHTML = html;
+    document.getElementById('actionSheet').style.display = 'block';
+    document.getElementById('actionOverlay').style.display = 'block';
+  }
+
+  function closeAction() {
+    document.getElementById('actionSheet').style.display = 'none';
+    document.getElementById('actionOverlay').style.display = 'none';
+  }
+
+  function reportPost(id) {
+    alert('Thanks. Our team will review this post.');
+    closeAction();
+  }
+
+  // ---------- GIFTS ----------
+  function openGift(id) {
+    let html = '';
+    html += '<h3>🎁 Send a Gift</h3>';
+    html += '<div style="display:flex;gap:10px;flex-wrap:wrap">';
+    html += '<button class="btn gray" onclick="sendGift()">🌹 Rose - Free</button>';
+    html += '<button class="btn gray" onclick="sendGift()">🔥 Fire - 10 coins</button>';
+    html += '<button class="btn gray" onclick="sendGift()">👑 Crown - 100 coins</button>';
+    html += '</div>';
+    html += '<button class="btn gray" onclick="closeGift()">Close</button>';
+    document.getElementById('giftPicker').innerHTML = html;
+    document.getElementById('giftPicker').style.display = 'block';
+    document.getElementById('giftOverlay').style.display = 'block';
+  }
+
+  function sendGift() {
+    alert('Gift sent! Thank you for supporting real creators 🎁');
+    closeGift();
+  }
+
+  function closeGift() {
+    document.getElementById('giftPicker').style.display = 'none';
+    document.getElementById('giftOverlay').style.display = 'none';
+  }
+
+  function closeSheet() {
+    document.getElementById('sheet').style.display = 'none';
+    document.getElementById('overlay').style.display = 'none';
+  }
+
+  function closeChirp() {
+    document.getElementById('chirpViewer').style.display = 'none';
+    document.getElementById('chirpOverlay').style.display = 'none';
+  }
+
+  // ---------- CREATOR ----------
+  function openCreator() {
+    document.getElementById('creator').style.display = 'block';
+    renderMusic();
+  }
+
+  function closeCreator() {
+    document.getElementById('creator').style.display = 'none';
+  }
+
+  function postFromCreator() {
+    let t = document.getElementById('creatorText').value.trim();
+    if (!t) {
+      alert('Write something');
+      return;
+    }
+    posts.unshift({
+      id: Date.now(),
+      user: current.user,
+      name: current.name,
+      text: t,
+      likes: 0,
+      comments: [],
+      time: 'Just now',
+      type: 'text',
+      isOwner: current.isOwner
+    });
+    document.getElementById('creatorText').value = '';
+    closeCreator();
+    save();
+    renderFeed();
+  }
+
+  // ---------- MUSIC ----------
+  function renderMusic() {
+    let musics = [
+      '🔥 Afrobeats',
+      '🎵 Gospel',
+      '🎤 R&B',
+      '🎸 Pop',
+      '🥁 Dancehall',
+      '🎷 Jazz'
+    ];
+    let h = '';
+    musics.forEach(function(m) {
+      h += '<button class="music-chip" onclick="this.classList.toggle(\'active\')">' + m + '</button>';
+    });
+    let el = document.getElementById('musicRow');
+    if (el) {
+      el.innerHTML = h;
+    }
+  }
+
+  // ---------- LIVE ----------
+  function goLive() {
+    let t = prompt('Live title:');
+    if (!t) return;
+    alert('You are LIVE! 🔴 ' + t + ' - Your followers can watch now.');
+    showPage('livePage');
+  }
+
+  function renderLive() {
+    let html = '';
+    html += '<div class="live-card">';
+    html += '<h3>🔴 No one live right now</h3>';
+    html += '<p>Be the first to go live today!</p>';
+    html += '<button class="btn yellow" onclick="goLive()">Go Live</button>';
+    html += '</div>';
+    document.getElementById('liveList').innerHTML = html;
+  }
+
+  // ---------- REELS ----------
+  function renderReels() {
+    let html = '';
+    html += '<div class="reel-card">';
+    html += '<div style="padding:14px">';
+    html += '<b>🎞️ Reels</b>';
+    html += '<p>Upload a real video from Create to see it here. No AI videos allowed.</p>';
+    html += '</div>';
+    html += '</div>';
+    document.getElementById('reelsFeed').innerHTML = html;
+  }
+
+  // ---------- CHATS ----------
+  function renderChats() {
+    let h = '';
+    users.filter(function(u) { return u.user !== current.user; }).forEach(function(u) {
+      h += '<div class="msg-item" onclick="openChat(\'' + u.user + '\')">';
+      h += '<div class="msg-ava">' + getAvatar(u, 48) + '</div>';
+      h += '<div><b>' + u.name + '</b>';
+      if (u.isOwner) {
+        h += '<span class="badge">OWNER</span>';
+      }
+      h += '<br><small style="color:#888">@' + u.user + '</small></div>';
+      h += '</div>';
+    });
+    if (!h) {
+      h = '<p style="text-align:center;color:#888;padding:20px">No chats yet. Search people to chat.</p>';
+    }
+    document.getElementById('chatList').innerHTML = h;
+  }
+
+  function searchChats(v) {
+    renderChats();
+  }
+
+  function openChat(user) {
+    let key = [current.user, user].sort().join('_');
+    let msgs = chats[key] || [];
+    let html = '';
+    html += '<h3>Chat with @' + user + '</h3>';
+    html += '<div id="chatMsgs">';
+    msgs.forEach(function(m) {
+      html += '<p><b>@' + m.from + ':</b> ' + m.text + '</p>';
+    });
+    html += '</div>';
+    html += '<input id="chatInput" class="msg-input" placeholder="Type a real message...">';
+    html += '<button class="btn yellow" onclick="sendChat(\'' + user + '\')">Send</button>';
+    document.getElementById('sheet').innerHTML = html;
+    document.getElementById('sheet').style.display = 'block';
+    document.getElementById('overlay').style.display = 'block';
+  }
+
+  function sendChat(user) {
+    let t = document.getElementById('chatInput').value.trim();
+    if (!t) return;
+    let key = [current.user, user].sort().join('_');
+    if (!chats[key]) {
+      chats[key] = [];
+    }
+    chats[key].push({ from: current.user, text: t });
+    save();
+    openChat(user);
+  }
+
+  function closeChatOptions() {
+    document.getElementById('chatOptionsSheet').style.display = 'none';
+    document.getElementById('chatOptionsOverlay').style.display = 'none';
+  }
+
+  function closeForgot() {
+    document.getElementById('forgotSheet').style.display = 'none';
+    document.getElementById('forgotOverlay').style.display = 'none';
+  }
+
+  // ---------- SEARCH ----------
+  function doSearch() {
+    let q = document.getElementById('searchInput').value.toLowerCase();
+    let res = users.filter(function(u) {
+      return u.user.includes(q) || u.name.toLowerCase().includes(q);
+    });
+    let ph = posts.filter(function(p) {
+      return (p.text || '').toLowerCase().includes(q);
+    });
+
+    let h = '';
+    h += '<h4>People</h4>';
+    res.forEach(function(u) {
+      h += '<div class="msg-item" onclick="viewUser(\'' + u.user + '\')">';
+      h += '<div class="msg-ava">' + getAvatar(u, 48) + '</div>';
+      h += '<div><b>' + u.name + '</b><br><small>@' + u.user + '</small></div>';
+      h += '</div>';
+    });
+    h += '<h4>Posts</h4>';
+    ph.forEach(function(p) {
+      h += '<div class="feed-card"><b>' + p.name + '</b><p>' + (p.text || '') + '</p></div>';
+    });
+    document.getElementById('searchResults').innerHTML = h;
+  }
+
+  // ---------- USER PROFILES ----------
+  function viewUser(username) {
+    let u = users.find(function(x) { return x.user === username; });
+    if (!u) return;
+    let html = '';
+    html += '<button class="btn gray" onclick="closeUserProfile()">← Back</button>';
+    html += '<div style="text-align:center;padding:20px">';
+    html += '<div style="width:90px;height:90px;margin:0 auto;border-radius:50%;overflow:hidden;box-shadow:0 0 20px #FFD400">' + getAvatar(u, 90) + '</div>';
+    html += '<h2>' + u.name + '</h2>';
+    html += '<p>@' + u.user + '</p>';
+    html += '<p>' + (u.bio || '') + '</p>';
+    html += '<button class="btn yellow" onclick="openChat(\'' + u.user + '\')">Message</button>';
+    html += '<button class="btn gray" onclick="followUser(\'' + u.user + '\')">Follow</button>';
+    html += '</div>';
+    document.getElementById('userProfileViewer').innerHTML = html;
+    document.getElementById('userProfileViewer').style.display = 'block';
+  }
+
+  function closeUserProfile() {
+    document.getElementById('userProfileViewer').style.display = 'none';
+  }
+
+  function followUser(u) {
+    alert('Following @' + u + ' 🎉');
+  }
+
+  // ---------- MY PROFILE ----------
+  function renderProfile() {
+    if (!current) return;
+    let myPosts = posts.filter(function(p) { return p.user === current.user; });
+
+    let html = '';
+    html += '<div class="profile-header">';
+    html += '<div class="profile-ava ' + (current.isOwner ? 'owner' : '') + ' ' + (current.isGold ? 'gold' : '') + '" onclick="editProfile()">' + getAvatar(current, 86) + '</div>';
+    html += '<div class="profile-stats">';
+    html += '<div><b>' + myPosts.length + '</b><span>Posts</span></div>';
+    html += '<div><b>' + current.followers + '</b><span>Followers</span></div>';
+    html += '<div><b>' + current.following + '</b><span>Following</span></div>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div class="profile-bio">';
+    html += '<h3 style="margin:0">' + current.name + ' ';
+    if (current.isOwner) {
+      html += '<span class="badge">👑 OWNER</span>';
+    }
+    if (current.isGold) {
+      html += '<span class="badge">GOLD</span>';
+    }
+    html += '</h3>';
+    html += '<p style="color:#888;margin:4px 0">@' + current.user + '</p>';
+    html += '<p>' + (current.bio || '') + '</p>';
+    html += '<p style="font-size:11px;color:#666">Tap your photo to change it</p>';
+    html += '</div>';
+
+    html += '<div class="profile-btns">';
+    html += '<button onclick="editProfile()">Edit Profile</button>';
+    html += '<button onclick="showPage(\'settingsPage\')">Settings</button>';
+    html += '</div>';
+
+    html += '<div class="profile-tabs">';
+    html += '<div class="active">Posts</div>';
+    html += '<div>Reels</div>';
+    html += '<div>Saved</div>';
+    html += '</div>';
+
+    document.getElementById('profileView').innerHTML = html;
+
+    let gridHtml = '';
+    myPosts.forEach(function(p) {
+      gridHtml += '<div class="grid-item" onclick="openPost(' + p.id + ')">';
+      if (p.img) {
+        gridHtml += '<img src="' + p.img + '">';
+      } else {
+        gridHtml += '📝';
+      }
+      gridHtml += '</div>';
+    });
+    if (!gridHtml) {
+      gridHtml = '<p style="text-align:center;color:#888;padding:20px">No posts yet</p>';
+    }
+    document.getElementById('profilePosts').innerHTML = gridHtml;
+  }
+
+  // ---------- EDIT PROFILE + CHANGE PROFILE PHOTO ----------
+  // This is the fix: you can pick ANY real photo.
+  // No AI faces. No forced bug icon.
+  // Photo shows everywhere: feed, chats, stories, profile.
+  let tempNewPhoto = null;
+
+  function editProfile() {
+    tempNewPhoto = current.photo || null;
+
+    let html = '';
+    html += '<h3>Edit Profile</h3>';
+    html += '<div style="text-align:center">';
+    html += '<div class="edit-ava-preview" id="editAvaPreview">';
+    if (current.photo) {
+      html += '<img src="' + current.photo + '">';
+    } else {
+      html += getAvatar(current, 90);
+    }
+    html += '</div>';
+    html += '<button class="btn yellow" onclick="pickProfilePhoto()">📸 Change Profile Photo</button>';
+    html += '<button class="btn gray" onclick="removeProfilePhoto()">Remove Photo / Use Default</button>';
+    html += '</div>';
+    html += '<label>Full Name</label>';
+    html += '<input id="editName" value="' + current.name + '">';
+    html += '<label>Bio</label>';
+    html += '<input id="editBio" value="' + (current.bio || '') + '">';
+    html += '<p style="font-size:12px;color:#888">Your photo can be any real photo you want - selfie, face, logo. No AI faces, no explicit photos.</p>';
+    html += '<button class="btn yellow" onclick="saveEditProfile()">Save Changes</button>';
+    html += '<button class="btn gray" onclick="closeEditProfile()">Cancel</button>';
+    html += '<input type="file" id="hiddenPhotoInput" accept="image/*" style="display:none" onchange="onProfilePhotoPicked(this)">';
+    document.getElementById('editProfileSheet').innerHTML = html;
+    document.getElementById('editProfileSheet').style.display = 'block';
+    document.getElementById('editProfileOverlay').style.display = 'block';
+  }
+
+  function pickProfilePhoto() {
+    document.getElementById('hiddenPhotoInput').click();
+  }
+
+  function onProfilePhotoPicked(input) {
+    if (!input.files[0]) return;
+    let reader = new FileReader();
+    reader.onload = function(e) {
+      tempNewPhoto = e.target.result;
+      document.getElementById('editAvaPreview').innerHTML = '<img src="' + tempNewPhoto + '">';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function removeProfilePhoto() {
+    tempNewPhoto = '';
+    document.getElementById('editAvaPreview').innerHTML = getAvatar({ isOwner: current.isOwner, photo: '' }, 90);
+  }
+
+  function saveEditProfile() {
+    let newName = document.getElementById('editName').value.trim();
+    let newBio = document.getElementById('editBio').value.trim();
+    if (newName) {
+      current.name = newName;
+    }
+    current.bio = newBio;
+    current.photo = tempNewPhoto || '';
+    let idx = users.findIndex(function(x) { return x.user === current.user; });
+    if (idx >= 0) {
+      users[idx] = current;
+    }
+    save();
+    closeEditProfile();
+    renderProfile();
+    renderFeed();
+    renderChats();
+    renderStories();
+    alert('Profile updated! 📸 Your new photo is live everywhere.');
+  }
+
+  function closeEditProfile() {
+    document.getElementById('editProfileSheet').style.display = 'none';
+    document.getElementById('editProfileOverlay').style.display = 'none';
+  }
+
+  // ---------- GOLD ----------
+  function buyGold() {
+    let html = '';
+    html += '<h3>👑 Junebug Gold</h3>';
+    html += '<p>Gold badge, gold profile ring, priority in feed, extra gifts.</p>';
+    html += '<button class="btn yellow" onclick="activateGold()">Get Gold - $4.99/mo</button>';
+    html += '<button class="btn gray" onclick="closeGold()">Close</button>';
+    document.getElementById('goldSheet').innerHTML = html;
+    document.getElementById('goldSheet').style.display = 'block';
+    document.getElementById('goldOverlay').style.display = 'block';
+  }
+
+  function activateGold() {
+    current.isGold = true;
+    let idx = users.findIndex(function(x) { return x.user === current.user; });
+    users[idx] = current;
+    save();
+    renderProfile();
+    closeGold();
+    alert('You are now GOLD! 👑');
+  }
+
+  function closeGold() {
+    document.getElementById('goldSheet').style.display = 'none';
+    document.getElementById('goldOverlay').style.display = 'none';
+  }
+
+  // ---------- START ----------
+  renderIcons();
+</script>
+</body>
+</html>
