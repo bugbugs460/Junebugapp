@@ -1021,6 +1021,7 @@ try{ firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); 
     let u = document.getElementById('suUser').value.trim().toLowerCase();
     let e = document.getElementById('suEmail').value.trim().toLowerCase();
     let p = document.getElementById('suPass').value;
+     alert('email=' + e + ' passlen=' + p.length);
     
 
     if (!n || !u || !e || !p) {
