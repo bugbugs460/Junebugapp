@@ -1002,7 +1002,7 @@
     let u = document.getElementById('suUser').value.trim().toLowerCase();
     let e = document.getElementById('suEmail').value.trim().toLowerCase();
     let p = document.getElementById('suPass').value;
-    let code = document.getElementById('suOwnerCode').value.trim();
+    
 
     if (!n || !u || !e || !p) {
       alert('Fill in name, username, email and passcode');
@@ -1014,7 +1014,7 @@
       return;
     }
 
-    let isOwner = (code === OWNER_SECRET_CODE);
+    let isOwner = false;
 
     let user = {
       name: n,
