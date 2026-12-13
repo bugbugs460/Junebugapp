@@ -695,6 +695,20 @@
     flex: 1;
   }
 </style>
+   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyAX5L86-kmHDIFrdo9gs6ZiJRXtC3a6m8oWg",
+authDomain: "junebug-c3432.firebaseapp.com",
+databaseURL: "https://junebug-c3432-default-rtdb.firebaseio.com",
+projectId: "junebug-c3432",
+storageBucket: "junebug-c3432.firebasestorage.app",
+messagingSenderId: "1084028009859",
+appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
+};
+try{ firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); }catch(e){ console.log("firebase not ready", e); }
+</script>
 </head>
 <body>
 
