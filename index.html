@@ -1224,7 +1224,7 @@ try{ firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); 
       time: 'Just now',
       type: img ? 'image' : 'text',
       isOwner: current.isOwner
-    });
+    });try{ if(window.jbDB){ window.jbDB.ref('posts').push({id: Date.now(), user: current.user, name: current.name, text: t, img: img, likes: 0, comments: [], time: 'Just now', type: img ? 'image' : 'text', isOwner: current.isOwner}); } }catch(e){}
     document.getElementById('postText').value = '';
     document.getElementById('photoPreview').style.display = 'none';
     document.getElementById('photoPreview').dataset.data = '';
