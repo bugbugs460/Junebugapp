@@ -1012,16 +1012,7 @@ try{ firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); 
     document.getElementById('signupBox').style.display = 'none';
     document.getElementById('loginBox').style.display = 'block';
   }
-   const firebaseConfig = {
-  apiKey: "AIzaSyAX5L86-kmHDIFrdo9gs6ZiJRfXCkcL8Vo",
-  authDomain: "junebug-c3432.firebaseapp.com",
-  projectId: "junebug-c3432",
-  storageBucket: "junebug-c3432.firebasestorage.app",
-  messagingSenderId: "646707876612",
-  appId: "1:646707876612:web:30f805e2d091e1ad65f651"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
+   
 
   function signup() {
     let n = document.getElementById('suName').value.trim();
