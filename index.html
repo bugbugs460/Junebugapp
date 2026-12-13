@@ -1016,6 +1016,7 @@ try{ firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); 
    
 
   function signup() {
+     alert('signup clicked');
     let n = document.getElementById('suName').value.trim();
     let u = document.getElementById('suUser').value.trim().toLowerCase();
     let e = document.getElementById('suEmail').value.trim().toLowerCase();
