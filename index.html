@@ -708,9 +708,8 @@ projectId: "junebug-c3432",
 storageBucket: "junebug-c3432.firebasestorage.app",
 messagingSenderId: "1084028009859",
 appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
-};
-try{ firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); }catch(e){ console.log("firebase not ready", e);
-  const auth = firebase.auth();                                                                                       
+}; firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); }catch(e){ console.log("firebase not ready", e);
+  window.auth = firebase.auth();                                                                                       
 </script>
 </head>
 <body>
