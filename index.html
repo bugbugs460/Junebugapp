@@ -1050,7 +1050,9 @@ try{ firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); 
       verified: isOwner,
       photo: ''
     };
-   auth.createUserWithEmailAndPassword(e, p).catch(function(err){ alert(err.message); });
+   alert('auth check=' + typeof auth);
+
+     auth.createUserWithEmailAndPassword(e, p).catch(function(err){ alert(err.message); });
     users.push(user);
     current = user;
     save();
