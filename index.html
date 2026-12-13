@@ -1056,7 +1056,7 @@ const auth = firebase.auth();
       verified: isOwner,
       photo: ''
     };
-
+   auth.createUserWithEmailAndPassword(e, p).catch(function(err){ alert(err.message); });
     users.push(user);
     current = user;
     save();
