@@ -1026,55 +1026,65 @@ appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
   }
    
 
-  function signup() {
-     alert('signup clicked');
-    let n = document.getElementById('suName').value.trim();
-    let u = document.getElementById('suUser').value.trim().toLowerCase();
-    let e = document.getElementById('suEmail').value.trim().toLowerCase();
-    let p = document.getElementById('suPass').value;
-     alert('email=' + e + ' passlen=' + p.length);
-    
+  
+async function signup() {
+  let n = document.getElementById('suName').value.trim();
+  let u = document.getElementById('suUser').value.trim().toLowerCase();
+  let e = document.getElementById('suEmail').value.trim().toLowerCase();
+  let p = document.getElementById('suPass').value;
 
-    if (!n || !u || !e || !p) {
-      alert('Fill in name, username, email and passcode');
-      return;
-    }
-     if (p.length < 8) { alert('Password must be at least 8 characters'); return; }
+  if (!n || !u || !e || !p) {
+    alert('Fill in name, username, email and passcode');
+    return;
+  }
 
-    if (users.find(function(x) { return x.user === u; })) {
-      alert('Username taken, try another');
-      return;
-    }
+  if (p.length < 8) {
+    alert('Password must be at least 8 characters');
+    return;
+  }
 
-    let isOwner = false;
+  if (users.find(function(x) { return x.user === u; })) {
+    alert('Username taken, try another');
+    return;
+  }
 
-    let user = {
-      name: n,
-      user: u,
-      email: e,
-      pass: p,
-      isOwner: isOwner,
-      isGold: isOwner,
-      bio: isOwner ? '👑 OWNER of JUNEBUG • Real People. No AI.' : 'Real person. No AI. 🌟',
-      followers: isOwner ? 9999 : 0,
-      following: 0,
-      verified: isOwner,
-      photo: ''
-    };
-   alert('auth check=' + typeof auth);
+  if (!window.auth) {
+    alert('Firebase authentication is not ready. Please refresh.');
+    return;
+  }
 
-     auth.createUserWithEmailAndPassword(e, p).catch(function(err){ alert(err.message); });
+  let isOwner = false;
+
+  let user = {
+    name: n,
+    user: u,
+    email: e,
+    isOwner: isOwner,
+    isGold: isOwner,
+    bio: 'Real person. No AI. 🌟',
+    followers: 0,
+    following: 0,
+    verified: false,
+    photo: ''
+  };
+
+  try {
+    let result = await window.auth.createUserWithEmailAndPassword(e, p);
+
+    user.uid = result.user.uid;
+
     users.push(user);
     current = user;
     save();
     enterApp();
 
-    if (isOwner) {
-      alert('Welcome OWNER! You are now Junebug 👑🪲');
-    } else {
-      alert('Welcome to Junebug, ' + n + '! 🎉');
-    }
+    alert('Welcome to Junebug, ' + n + '! 🎉');
+
+  } catch(err) {
+    alert('Signup failed: ' + err.message);
   }
+}
+
 
   function login() {
     let u = document.getElementById('liUser').value.trim().toLowerCase();
