@@ -708,8 +708,20 @@ projectId: "junebug-c3432",
 storageBucket: "junebug-c3432.firebasestorage.app",
 messagingSenderId: "1084028009859",
 appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
-}; firebase.initializeApp(firebaseConfig); window.jbDB = firebase.database(); }catch(e){ console.log("firebase not ready", e);
-  window.auth = firebase.auth();                                                                                       
+}; try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+
+  window.jbDB = firebase.database();
+  window.auth = firebase.auth();
+
+  console.log("JUNEBUG Firebase connected!");
+
+} catch(e) {
+  console.log("firebase not ready", e);
+}
+                                                                                         
 </script>
 </head>
 <body>
