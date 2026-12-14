@@ -1239,7 +1239,20 @@ async function signup() {
     }
   }
 
-  function createPost() {
+  function formatTime(t) {
+  if (!t) return 'Just now';
+  if (typeof t === 'string') return t;
+  var diff = Date.now() - t;
+  var mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return mins + 'm';
+  var hours = Math.floor(mins / 60);
+  if (hours < 24) return hours + 'h';
+  var days = Math.floor(hours / 24);
+  if (days < 7) return days + 'd';
+  return new Date(t).toLocaleDateString();
+}
+   function createPost() {
     let t = document.getElementById('postText').value.trim();
     let img = document.getElementById('photoPreview').dataset.data || '';
     if (!t && !img) {
@@ -1277,7 +1290,7 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
       if (p.isOwner) {
         h += '<span class="badge">👑 OWNER</span>';
       }
-      h += '<br><small style="color:#888">@' + p.user + ' • ' + p.time + '</small></div>';
+      h += '<br><small style="color:#888">@' + p.user + ' • ' + formatTime(p.time) + '</small></div>';
       h += '<button style="background:none;border:none;color:#888;font-size:20px" onclick="postActions(' + p.id + ')">⋯</button>';
       h += '</div>';
       h += '<p>' + (p.text || '') + '</p>';
