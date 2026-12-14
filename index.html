@@ -1001,7 +1001,7 @@ appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
         comments: [
           { user: 'junebug', text: 'Drop a real voice note below!' }
         ],
-        time: 'Just now',
+        time: Date.now(),
         type: 'text',
         isOwner: true
       }
@@ -1254,10 +1254,10 @@ async function signup() {
       img: img,
       likes: 0,
       comments: [],
-      time: 'Just now',
+      time: Date.now(),
       type: img ? 'image' : 'text',
       isOwner: current.isOwner
-    });try{ if(window.jbDB){ window.jbDB.ref('posts').push({id: Date.now(), user: current.user, name: current.name, text: t, img: img, likes: 0, comments: [], time: 'Just now', type: img ? 'image' : 'text', isOwner: current.isOwner}); } }catch(e){}
+    });try{ if(window.jbDB){ window.jbDB.ref('posts').push({id: Date.now(), user: current.user, name: current.name, text: t, img: img, likes: 0, comments: [], time: Date.now(), type: img ? 'image' : 'text', isOwner: current.isOwner}); } }catch(e){}
     document.getElementById('postText').value = '';
     document.getElementById('photoPreview').style.display = 'none';
     document.getElementById('photoPreview').dataset.data = '';
@@ -1423,7 +1423,7 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
       text: t,
       likes: 0,
       comments: [],
-      time: 'Just now',
+      time: Date.now(),
       type: 'text',
       isOwner: current.isOwner
     });
