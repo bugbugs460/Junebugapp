@@ -1074,6 +1074,7 @@ async function signup() {
     let result = await window.auth.createUserWithEmailAndPassword(e, p);
 
     user.uid = result.user.uid;
+     await result.user.sendEmailVerification();
 
     users.push(user);
     current = user;
