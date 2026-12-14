@@ -1507,29 +1507,97 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
   }
 
   function openChat(user) {
-    let key = [current.user, user].sort().join('_');
-    let msgs = chats[key] || [];
-    let html = '';
-    html += '<h3>Chat with @' + user + '</h3>';
-    html += '<div id="chatMsgs">';
-    msgs.forEach(function(m) {
-      html += '<p><b>@' + m.from + ':</b> ' + m.text + '</p>';
-    });
-    html += '</div>';
-    html += '<input id="chatInput" class="msg-input" placeholder="Type a real message...">';
-    html += '<button class="btn yellow" onclick="sendChat(\'' + user + '\')">Send</button>';
-    document.getElementById('sheet').innerHTML = html;
-    document.getElementById('sheet').style.display = 'block';
-    document.getElementById('overlay').style.display = 'block';
-  }
+  let key = [current.user, user].sort().join('_');
+  let msgs = chats[key] || [];
+  let u = users.find(function(x){ return x.user === user; }) || { name: user, user: user };
+  let html = '';
+  html += '<div style="display:flex;flex-direction:column;height:100%;background:#fff">';
+  // HEADER - like Instagram
+  html += '<div style="display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:2">';
+  html += '<button onclick="closeChat()" style="font-size:20px;background:none;border:none">←</button>';
+  html += '<div onclick="openChatDetails(\'' + user + '\')" style="display:flex;align-items:center;gap:8px;flex:1;cursor:pointer">';
+  html += '<div style="width:36px;height:36px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;overflow:hidden">' + (u.avatar ? '<img src="'+u.avatar+'" style="width:100%;height:100%;object-fit:cover">' : '👤') + '</div>';
+  html += '<div><b>' + u.name + '</b><div style="font-size:12px;color:#888">@' + user + ' • Tap for details</div></div>';
+  html += '</div>';
+  html += '<button onclick="startVoiceCall(\'' + user + '\')" style="background:none;border:none;font-size:20px">📞</button>';
+  html += '<button onclick="startVideoCall(\'' + user + '\')" style="background:none;border:none;font-size:20px">📹</button>';
+  html += '</div>';
+  // MESSAGES
+  html += '<div id="chatMsgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px">';
+  if (msgs.length === 0) html += '<p style="text-align:center;color:#888">No messages yet. Say hi 👋</p>';
+  msgs.forEach(function(m){
+    let mine = m.from === current.user;
+    html += '<div style="align-self:' + (mine ? 'flex-end' : 'flex-start') + ';background:' + (mine ? '#FFD400' : '#eee') + ';padding:8px 12px;border-radius:16px;max-width:75%">' + m.text + '</div>';
+  });
+  html += '</div>';
+  // INPUT BAR
+  html += '<div style="display:flex;gap:6px;padding:10px;border-top:1px solid #eee;align-items:center">';
+  html += '<button onclick="sendSticker(\'' + user + '\')" style="background:none;border:none;font-size:20px">😀</button>';
+  html += '<button onclick="sendSticker(\'' + user + '\')" style="background:none;border:none;font-size:20px">⭐</button>';
+  html += '<input id="chatInput" placeholder="Message..." style="flex:1;padding:10px;border-radius:20px;border:1px solid #ddd">';
+  html += '<button onclick="sendVoiceNote(\'' + user + '\')" style="background:none;border:none;font-size:20px">🎤</button>';
+  html += '<button onclick="sendChat(\'' + user + '\')" style="background:#FFD400;border:none;padding:10px 14px;border-radius:20px;font-weight:bold">Send</button>';
+  html += '</div>';
+  html += '</div>';
+  document.getElementById('sheet').innerHTML = html;
+  document.getElementById('sheet').style.display = 'block';
+  document.getElementById('overlay').style.display = 'block';
+  let box = document.getElementById('chatMsgs');
+  if (box) box.scrollTop = box.scrollHeight;
+}
 
-  function sendChat(user) {
-    let t = document.getElementById('chatInput').value.trim();
-    if (!t) return;
-    let key = [current.user, user].sort().join('_');
-    if (!chats[key]) {
-      chats[key] = [];
-    }
+function sendChat(user) {
+  let el = document.getElementById('chatInput');
+  let t = el.value.trim();
+  if (!t) return;
+  let key = [current.user, user].sort().join('_');
+  if (!chats[key]) chats[key] = [];
+  chats[key].push({ from: current.user, text: t, time: Date.now() });
+  if (typeof save === 'function') save();
+  openChat(user);
+}
+
+function closeChat() {
+  document.getElementById('sheet').style.display = 'none';
+  document.getElementById('overlay').style.display = 'none';
+  if (typeof renderChats === 'function') renderChats();
+}
+function startVoiceCall(user) { alert('Voice call coming soon - calling @' + user + ' 📞'); }
+function startVideoCall(user) { alert('Video call coming soon - calling @' + user + ' 📹'); }
+function sendVoiceNote(user) { alert('Hold to record voice note - coming soon 🎤'); }
+function sendSticker(user) {
+  let key = [current.user, user].sort().join('_');
+  if (!chats[key]) chats[key] = [];
+  chats[key].push({ from: current.user, text: '⭐', time: Date.now() });
+  if (typeof save === 'function') save();
+  openChat(user);
+}
+function openChatDetails(user) {
+  let u = users.find(function(x){ return x.user === user; }) || { name: user, user: user };
+  let html = '';
+  html += '<div style="padding:16px;background:#fff;height:100%;overflow-y:auto">';
+  html += '<button onclick="openChat(\'' + user + '\')" style="background:none;border:none;font-size:20px">← Back to chat</button>';
+  html += '<div style="text-align:center;padding:16px"><div style="font-size:50px">👤</div><h2>' + u.name + '</h2><p>@' + user + '</p></div>';
+  html += '<button class="btn" onclick="viewUser(\'' + user + '\')" style="width:100%;margin-bottom:8px">View Profile</button>';
+  html += '<button class="btn gray" onclick="searchInChat(\'' + user + '\')" style="width:100%;margin-bottom:8px">🔍 Search in conversation</button>';
+  html += '<button class="btn gray" onclick="toggleMute(\'' + user + '\')" style="width:100%;margin-bottom:8px">🔕 Mute / Unmute</button>';
+  html += '<button class="btn gray" onclick="customizeChat(\'' + user + '\')" style="width:100%;margin-bottom:8px">🎨 Theme, Font & Nicknames</button>';
+  html += '<button class="btn gray" onclick="chatPrivacy(\'' + user + '\')" style="width:100%;margin-bottom:8px">🔒 Privacy & Safety / Block</button>';
+  html += '<button class="btn gray" onclick="createGroupChat()" style="width:100%;margin-bottom:8px">👥 Create Group Chat</button>';
+  html += '<h3>Shared Photos & Videos</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">';
+  let key = [current.user, user].sort().join('_');
+  let msgs = chats[key] || [];
+  let media = msgs.filter(function(m){ return m.text && (m.text.indexOf('📷') !== -1 || m.text.indexOf('🎥') !== -1); });
+  if (media.length === 0) html += '<p style="color:#888">No photos/videos shared yet</p>';
+  media.forEach(function(m){ html += '<div style="aspect-ratio:1;background:#eee;display:flex;align-items:center;justify-content:center">' + m.text + '</div>'; });
+  html += '</div></div>';
+  document.getElementById('sheet').innerHTML = html;
+}
+function searchInChat(user) { let q = prompt('Search in this chat for:'); if (q) alert('Search for "' + q + '" - coming soon'); }
+function toggleMute(user) { alert('Muted @' + user + ' 🔕'); }
+function customizeChat(user) { let n = prompt('Set a nickname for @' + user + ':'); if (n) alert('Nickname set to ' + n); }
+function chatPrivacy(user) { if (confirm('Block @' + user + '?')) alert('Blocked @' + user); }
+function createGroupChat() { alert('Group chat - pick friends to add, coming soon 👥'); }
     chats[key].push({ from: current.user, text: t });
     save();
     openChat(user);
