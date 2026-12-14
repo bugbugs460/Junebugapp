@@ -1603,9 +1603,38 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
     document.getElementById('userProfileViewer').style.display = 'none';
   }
 
-  function followUser(u) {
-    alert('Following @' + u + ' 🎉');
+  function followUser(username) {
+  if (!current) { alert('Login first'); return; }
+  if (!current.following) current.following = [];
+  let target = users.find(function(x) { return x.user === username; });
+  if (!target) return;
+  if (!target.followers) target.followers = [];
+  let already = current.following.indexOf(username) !== -1;
+  if (already) {
+    // Unfollow if tapped again, like Instagram
+    current.following = current.following.filter(function(x) { return x !== username; });
+    target.followers = target.followers.filter(function(x) { return x !== current.user; });
+  } else {
+    current.following.push(username);
+    target.followers.push(current.user);
+    // Send notification to the other person
+    if (!window.notifications) window.notifications = [];
+    window.notifications.push({
+      to: username,
+      from: current.user,
+      fromName: current.name,
+      type: 'follow',
+      text: current.name + ' started following you',
+      time: Date.now(),
+      read: false
+    });
+    if (typeof saveNotifications === 'function') saveNotifications();
   }
+  if (typeof save === 'function') save();
+  if (typeof render === 'function') render();
+  // Re-open the profile so button instantly says Following, no popup
+  viewUser(username);
+}
 
   // ---------- MY PROFILE ----------
   function renderProfile() {
