@@ -1285,7 +1285,7 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
       }
       h += '<div class="react-row">';
       h += '<button onclick="likePost(' + p.id + ',this)">❤️ ' + p.likes + '</button>';
-      h += '<button onclick="openPost(' + p.id + ')">💬 ' + (p.comments.length || 0) + '</button>';
+      h += '<button onclick="openPost(' + p.id + ')">💬 ' + ((p.comments || []).length) + '</button>';
       h += '<button onclick="sharePost(' + p.id + ')">🔁 Share</button>';
       h += '<button onclick="openGift(' + p.id + ')">🎁 Gift</button>';
       h += '<button onclick="reportPost(' + p.id + ')">🚩</button>';
