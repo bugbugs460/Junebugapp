@@ -1572,21 +1572,32 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
 
   // ---------- USER PROFILES ----------
   function viewUser(username) {
-    let u = users.find(function(x) { return x.user === username; });
-    if (!u) return;
-    let html = '';
-    html += '<button class="btn gray" onclick="closeUserProfile()">← Back</button>';
-    html += '<div style="text-align:center;padding:20px">';
-    html += '<div style="width:90px;height:90px;margin:0 auto;border-radius:50%;overflow:hidden;box-shadow:0 0 20px #FFD400">' + getAvatar(u, 90) + '</div>';
-    html += '<h2>' + u.name + '</h2>';
-    html += '<p>@' + u.user + '</p>';
-    html += '<p>' + (u.bio || '') + '</p>';
-    html += '<button class="btn yellow" onclick="openChat(\'' + u.user + '\')">Message</button>';
-    html += '<button class="btn gray" onclick="followUser(\'' + u.user + '\')">Follow</button>';
-    html += '</div>';
-    document.getElementById('userProfileViewer').innerHTML = html;
-    document.getElementById('userProfileViewer').style.display = 'block';
+  let u = users.find(function(x) { return x.user === username; });
+  if (!u) return;
+  let userPosts = posts.filter(function(p) { return p.user === username; });
+  let isFollowing = current && current.following && current.following.indexOf(username) !== -1;
+  let html = '';
+  html += '<button class="btn gray" onclick="closeUserProfile()">← Back</button>';
+  html += '<div style="text-align:center;padding:20px">';
+  html += '<div style="width:90px;height:90px;margin:0 auto;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden">' + (u.avatar ? '<img src="' + u.avatar + '" style="width:100%;height:100%;object-fit:cover">' : '👤') + '</div>';
+  html += '<h2>' + u.name + '</h2>';
+  html += '<p>@' + u.user + '</p>';
+  html += '<p>' + (u.bio || '') + '</p>';
+  html += '<p style="color:#666;font-size:14px">' + userPosts.length + ' posts • ' + (u.followers ? u.followers.length : 0) + ' followers • ' + (u.following ? u.following.length : 0) + ' following</p>';
+  html += '<button class="btn" onclick="followUser(\'' + username + '\')" style="margin:5px">' + (isFollowing ? 'Following ✓' : 'Follow') + '</button>';
+  html += '<button class="btn gray" onclick="openChat(\'' + username + '\')" style="margin:5px">Message</button>';
+  html += '</div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;padding:2px">';
+  userPosts.forEach(function(p) {
+    html += '<div style="aspect-ratio:1;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;padding:6px;text-align:center">' + (p.text || '📷') + '</div>';
+  });
+  html += '</div>';
+  if (userPosts.length === 0) {
+    html += '<p style="text-align:center;color:#888;padding:20px">No posts yet</p>';
   }
+  document.getElementById('userProfileViewer').innerHTML = html;
+  document.getElementById('userProfileViewer').style.display = 'block';
+}
 
   function closeUserProfile() {
     document.getElementById('userProfileViewer').style.display = 'none';
