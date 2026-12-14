@@ -1307,7 +1307,7 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
 
   function openPost(id) {
     let p = posts.find(function(x) { return x.id === id; });
-    let c = p.comments.map(function(cm) {
+    let c = (p.comments || []).map(function(cm) {
       return '<p><b>@' + cm.user + '</b> ' + cm.text + '</p>';
     }).join('');
     let html = '';
