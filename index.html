@@ -1598,10 +1598,7 @@ function toggleMute(user) { alert('Muted @' + user + ' 🔕'); }
 function customizeChat(user) { let n = prompt('Set a nickname for @' + user + ':'); if (n) alert('Nickname set to ' + n); }
 function chatPrivacy(user) { if (confirm('Block @' + user + '?')) alert('Blocked @' + user); }
 function createGroupChat() { alert('Group chat - pick friends to add, coming soon 👥'); }
-    chats[key].push({ from: current.user, text: t });
-    save();
-    openChat(user);
-  }
+    
 
   function closeChatOptions() {
     document.getElementById('chatOptionsSheet').style.display = 'none';
