@@ -1029,6 +1029,7 @@ try {
   // ---------- STORAGE ----------
   let users = JSON.parse(localStorage.getItem('junebug_users') || '[]');
   let posts = JSON.parse(localStorage.getItem('junebug_posts') || '[]');
+   posts = posts.filter(p => !(p.id === 1 && p.user === 'junebug'));
   let current = null;
   let chats = JSON.parse(localStorage.getItem('junebug_chats') || '{}');
    let lastRead = JSON.parse(localStorage.getItem('junebug_lastRead') || '{}');
