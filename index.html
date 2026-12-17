@@ -1548,6 +1548,8 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
 
   function openChat(user) {
   let key = [current.user, user].sort().join('_');
+     lastRead[key] = Date.now();
+localStorage.setItem('junebug_lastRead', JSON.stringify(lastRead));
   let msgs = chats[key] || [];
   let u = users.find(function(x){ return x.user === user; }) || { name: user, user: user };
   let html = '';
