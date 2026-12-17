@@ -1016,6 +1016,8 @@ appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
     localStorage.setItem('junebug_chats', JSON.stringify(chats));
      localStorage.setItem('junebug_lastRead', JSON.stringify(lastRead));
     localStorage.setItem('junebug_stories', JSON.stringify(storiesData));
+       if (window.jbDB) { try { window.jbDB.ref('posts').set(posts); } catch(e) {} }
+  if (window.jbDB) { try { window.jbDB.ref('users').set(users); } catch(e) {} }
   }
 
   // ---------- AUTH ----------
