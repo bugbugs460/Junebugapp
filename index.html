@@ -1318,22 +1318,29 @@ h += '<button onclick="likePost(' + p.id + ',this)" style="background:none;borde
     document.getElementById('feed').innerHTML = h;
   }
 
-  function likePost(id, btn) {
+  function likePost(id) {
+  if (!current) return;
+  let userKey = current.user.toLowerCase().trim();
+  let likeKey = 'junebug_likes_' + userKey;
+  let likedIds = JSON.parse(localStorage.getItem(likeKey) || '[]');
   let p = posts.find(function(x) { return x.id === id; });
-  if (!p || !current) return;
+  if (!p) return;
   if (!p.likedBy) p.likedBy = [];
   let i = p.likedBy.indexOf(current.user);
+  let idPos = likedIds.indexOf(id);
   if (i >= 0) {
-    // Already liked - unlike it
     p.likedBy.splice(i, 1);
     p.likes = Math.max(0, (p.likes || 0) - 1);
+    if (idPos >= 0) likedIds.splice(idPos, 1);
   } else {
-    // Not liked yet - like it
     p.likedBy.push(current.user);
     p.likes = (p.likes || 0) + 1;
+    if (idPos < 0) likedIds.push(id);
   }
+  localStorage.setItem(likeKey, JSON.stringify(likedIds));
   save();
   renderFeed();
+}
 }function doubleTapLike(id) {
   let p = posts.find(function(x) { return x.id === id; });
   if (!p || !current) return;
