@@ -728,10 +728,31 @@ try {
   window.jbDB.ref('posts').on('value', function(snap) {
     let val = snap.val();
     if (val) {
-      posts = Array.isArray(val) ? val : Object.values(val);
-      localStorage.setItem('junebug_posts', JSON.stringify(posts));
-      if (current) renderFeed();
+  let fbPosts = Array.isArray(val) ? val : Object.values(val);
+  let merged = fbPosts.slice();
+  posts.forEach(function(p) {
+    let idx = merged.findIndex(function(m) {
+      return m.id && p.id ? m.id === p.id : (m.text === p.text && m.user === p.user);
+    });
+    if (idx === -1) {
+      merged.push(p);
+    } else {
+      // keep the version with MORE likes, and merge who liked it
+      let m = merged[idx];
+      let likeSet = {};
+      (m.likedBy || []).concat(p.likedBy || []).forEach(function(u) { likeSet[String(u).toLowerCase()] = u; });
+      let allLikes = Object.values(likeSet);
+      if ((p.likes || 0) > (m.likes || 0)) {
+        merged[idx] = p;
+      }
+      merged[idx].likedBy = allLikes;
+      merged[idx].likes = allLikes.length;
     }
+  });
+  posts = merged;
+  localStorage.setItem('junebug_posts', JSON.stringify(posts));
+  if (current) renderFeed();
+}
   });
     window.jbDB.ref('users').on('value', function(snap) {
     let val = snap.val();
