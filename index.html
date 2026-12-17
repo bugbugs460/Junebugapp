@@ -987,6 +987,7 @@ appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
   let posts = JSON.parse(localStorage.getItem('junebug_posts') || '[]');
   let current = null;
   let chats = JSON.parse(localStorage.getItem('junebug_chats') || '{}');
+   let lastRead = JSON.parse(localStorage.getItem('junebug_lastRead') || '{}');
   let storiesData = JSON.parse(localStorage.getItem('junebug_stories') || '[]');
 
   // ---------- DEFAULT WELCOME POST ----------
@@ -1013,6 +1014,7 @@ appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
     localStorage.setItem('junebug_users', JSON.stringify(users));
     localStorage.setItem('junebug_posts', JSON.stringify(posts));
     localStorage.setItem('junebug_chats', JSON.stringify(chats));
+     localStorage.setItem('junebug_lastRead', JSON.stringify(lastRead));
     localStorage.setItem('junebug_stories', JSON.stringify(storiesData));
   }
 
