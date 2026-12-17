@@ -1295,7 +1295,7 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
       if (p.isOwner) {
         h += '<span class="badge">👑 OWNER</span>';
       }
-      h += '<br><small style="color:#888">@' + p.user + ' • ' + formatTime(p.time) + '</small></div>';
+      h += '<br><small style="color:#888">@' + p.user + ' • ' + formatTime(typeof p.time === 'number' ? p.time : p.id) + '</small></div>';
       h += '<button style="background:none;border:none;color:#888;font-size:20px" onclick="postActions(' + p.id + ')">⋯</button>';
       h += '</div>';
       h += '<p>' + (p.text || '') + '</p>';
