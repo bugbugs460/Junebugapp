@@ -723,7 +723,24 @@ appId: "1:1084028009859:web:9c1ac6bc2d33c48bcae0c2a"
   console.log("firebase not ready", e);
   alert("FIREBASE ERROR: " + e.message);
 }
-                                                                                         
+ // --- SYNC FROM FIREBASE ---
+try {
+  window.jbDB.ref('posts').on('value', function(snap) {
+    let val = snap.val();
+    if (val) {
+      posts = Array.isArray(val) ? val : Object.values(val);
+      localStorage.setItem('junebug_posts', JSON.stringify(posts));
+      if (current) renderFeed();
+    }
+  });
+  window.jbDB.ref('users').on('value', function(snap) {
+    let val = snap.val();
+    if (val) {
+      users = Array.isArray(val) ? val : Object.values(val);
+      localStorage.setItem('junebug_users', JSON.stringify(users));
+    }
+  });
+} catch(e) {}                                                                                        
 </script>
 </head>
 <body>
