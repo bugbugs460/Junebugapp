@@ -1499,24 +1499,49 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
   }
 
   // ---------- CHATS ----------
-  function renderChats() {
-    let h = '';
-    users.filter(function(u) { return u.user !== current.user; }).forEach(function(u) {
-      h += '<div class="msg-item" onclick="openChat(\'' + u.user + '\')">';
-      h += '<div class="msg-ava">' + getAvatar(u, 48) + '</div>';
-      h += '<div><b>' + u.name + '</b>';
-      if (u.isOwner) {
-        h += '<span class="badge">OWNER</span>';
-      }
-      h += '<br><small style="color:#888">@' + u.user + '</small></div>';
-      h += '</div>';
-    });
-    if (!h) {
-      h = '<p style="text-align:center;color:#888;padding:20px">No chats yet. Search people to chat.</p>';
-    }
-    document.getElementById('chatList').innerHTML = h;
-  }
+  function renderChats(filterText) {
+  if (!current) return;
+  let h = '';
+  let totalUnread = 0;
+  let q = (filterText || '').toLowerCase();
+  users.filter(function(u) { return u.user !== current.user; }).filter(function(u) {
+    if (!q) return true;
+    return u.user.toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q);
+  }).forEach(function(u) {
+    let key = [current.user, u.user].sort().join('_');
+    let msgs = chats[key] || [];
+    let last = msgs[msgs.length - 1];
+    let preview = last ? (last.from === current.user ? 'You: ' + last.text : last.text) : 'Say hi 👋';
+    let timeStr = last ? formatTime(last.time) : '';
+    let readTime = lastRead[key] || 0;
+    let unread = 0;
+    msgs.forEach(function(m) { if (m.from !== current.user && (m.time || 0) > readTime) unread++; });
+    totalUnread += unread;
+    h += '<div class="msg-item" onclick="openChat(\'' + u.user + '\')" style="justify-content:space-between">';
+    h += '<div style="display:flex;gap:12px;align-items:center;flex:1;min-width:0">';
+    h += '<div class="msg-ava">' + getAvatar(u, 48) + '</div>';
+    h += '<div style="flex:1;min-width:0"><b>' + u.name + '</b>';
+    if (u.isOwner) h += '<span class="badge">OWNER</span>';
+    h += '<br><small style="color:' + (unread ? '#fff' : '#888') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">' + preview + (timeStr ? ' • ' + timeStr : '') + '</small></div>';
+    h += '</div>';
+    if (unread) h += '<div style="background:#FFD400;color:#000;min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 6px;flex-shrink:0">' + unread + '</div>';
+    h += '</div>';
+  });
+  if (!h) h = '<p style="text-align:center;color:#888;padding:20px">No chats yet. Search people to chat.</p>';
+  document.getElementById('chatList').innerHTML = h;
 
+  // Badge on bottom Chats tab
+  let tab = document.querySelector('[onclick*="messagesPage"]');
+  if (tab) {
+    tab.style.position = 'relative';
+    let b = document.getElementById('navChatBadge');
+    if (totalUnread > 0) {
+      if (!b) { b = document.createElement('div'); b.id = 'navChatBadge'; tab.appendChild(b); }
+      b.textContent = totalUnread;
+      b.style.cssText = 'position:absolute;top:0;right:6px;background:#FFD400;color:#000;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:0 5px';
+    } else if (b) { b.remove(); }
+  }
+}
   function searchChats(v) {
     renderChats();
   }
