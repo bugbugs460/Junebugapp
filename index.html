@@ -1303,7 +1303,8 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
         h += '<img class="feed-img" src="' + p.img + '" onclick="openPost(' + p.id + ')">';
       }
       h += '<div class="react-row">';
-      h += '<button onclick="likePost(' + p.id + ',this)">❤️ ' + p.likes + '</button>';
+      let isLiked = p.likedBy && current && p.likedBy.indexOf(current.user) !== -1;
+h += '<button onclick="likePost(' + p.id + ',this)" style="background:none;border:none;font-size:18px;cursor:pointer;color:' + (isLiked ? '#FF3B30' : '#fff') + '">' + (isLiked ? '♥' : '♡') + ' ' + p.likes + '</button>';
       h += '<button onclick="openPost(' + p.id + ')">💬 ' + ((p.comments || []).length) + '</button>';
       h += '<button onclick="sharePost(' + p.id + ')">🔁 Share</button>';
       h += '<button onclick="openGift(' + p.id + ')">🎁 Gift</button>';
