@@ -1119,7 +1119,7 @@ async function signup() {
   function login() {
     let u = document.getElementById('liUser').value.trim().toLowerCase();
     let p = document.getElementById('liPass').value;
-    let f = users.find(function(x) { return (x.user === u || x.email === u) && x.pass === p; });
+    let f = users.find(function(x) { return ((x.user && x.user.toLowerCase() === u) || (x.email && x.email.toLowerCase() === u)) && x.pass === p; });
     if (!f) {
       alert('Wrong username or passcode');
       return;
