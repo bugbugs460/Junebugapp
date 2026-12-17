@@ -1242,17 +1242,20 @@ async function signup() {
   }
 
   function formatTime(t) {
-  if (!t) return 'Just now';
-  if (typeof t === 'string') return t;
-  var diff = Date.now() - t;
-  var mins = Math.floor(diff / 60000);
+  if (!t) return '';
+  let ms = Number(t);
+  if (!ms || isNaN(ms)) return '';
+  if (ms < 10000000000) ms = ms * 1000;
+  let diff = Date.now() - ms;
+  if (diff < 0) diff = 0;
+  let mins = Math.floor(diff / 60000);
   if (mins < 1) return 'Just now';
   if (mins < 60) return mins + 'm';
-  var hours = Math.floor(mins / 60);
-  if (hours < 24) return hours + 'h';
-  var days = Math.floor(hours / 24);
+  let hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'h';
+  let days = Math.floor(hrs / 24);
   if (days < 7) return days + 'd';
-  return new Date(t).toLocaleDateString();
+  return new Date(ms).toLocaleDateString();
 }
    function createPost() {
     let t = document.getElementById('postText').value.trim();
