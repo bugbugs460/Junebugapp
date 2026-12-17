@@ -1318,11 +1318,22 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
   }
 
   function likePost(id, btn) {
-    let p = posts.find(function(x) { return x.id === id; });
-    p.likes++;
-    save();
-    renderFeed();
+  let p = posts.find(function(x) { return x.id === id; });
+  if (!p || !current) return;
+  if (!p.likedBy) p.likedBy = [];
+  let i = p.likedBy.indexOf(current.user);
+  if (i >= 0) {
+    // Already liked - unlike it
+    p.likedBy.splice(i, 1);
+    p.likes = Math.max(0, (p.likes || 0) - 1);
+  } else {
+    // Not liked yet - like it
+    p.likedBy.push(current.user);
+    p.likes = (p.likes || 0) + 1;
   }
+  save();
+  renderFeed();
+}
 
   function openPost(id) {
     let p = posts.find(function(x) { return x.id === id; });
