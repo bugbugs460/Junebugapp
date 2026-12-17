@@ -733,10 +733,16 @@ try {
       if (current) renderFeed();
     }
   });
-  window.jbDB.ref('users').on('value', function(snap) {
+    window.jbDB.ref('users').on('value', function(snap) {
     let val = snap.val();
     if (val) {
-      users = Array.isArray(val) ? val : Object.values(val);
+      let fbUsers = Array.isArray(val) ? val : Object.values(val);
+      let merged = fbUsers.slice();
+      users.forEach(function(u) {
+        let exists = merged.some(function(m) { return m.user && u.user && m.user.toLowerCase() === u.user.toLowerCase(); });
+        if (!exists) merged.push(u);
+      });
+      users = merged;
       localStorage.setItem('junebug_users', JSON.stringify(users));
     }
   });
