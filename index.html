@@ -1034,25 +1034,7 @@ try {
    let lastRead = JSON.parse(localStorage.getItem('junebug_lastRead') || '{}');
   let storiesData = JSON.parse(localStorage.getItem('junebug_stories') || '[]');
 
-  // ---------- DEFAULT WELCOME POST ----------
-  if (posts.length === 0) {
-    posts = [
-      {
-        id: 1,
-        user: 'junebug',
-        name: 'Junebug',
-        text: 'Welcome to JUNEBUG! Real People. Real Voices. Real Videos. No AI. Post your first real moment!',
-        likes: 128,
-        comments: [
-          { user: 'junebug', text: 'Drop a real voice note below!' }
-        ],
-        time: Date.now(),
-        type: 'text',
-        isOwner: true
-      }
-    ];
-    save();
-  }
+ 
 
   function save() {
     localStorage.setItem('junebug_users', JSON.stringify(users));
