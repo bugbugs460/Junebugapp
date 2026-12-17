@@ -1313,7 +1313,7 @@ async function signup() {
     renderFeed();
     alert('Posted! 🎉');
   }
-try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.val(); if(v){ posts = Object.values(v).reverse(); save(); renderFeed(); } }); } }catch(e){}
+try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.val(); if(v){ posts = Object.values(v).reverse().filter(p => !(p.user === 'junebug' && (p.text || '').includes('Welcome to JUNEBUG'))); save(); renderFeed(); } }); } }catch(e){}
   function renderFeed() {
        if (current) {
     let likeKey = 'junebug_likes_' + current.user.toLowerCase().trim();
