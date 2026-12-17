@@ -1356,8 +1356,9 @@ h += '<button onclick="likePost(' + p.id + ',this)" style="background:none;borde
   function openPost(id) {
     let p = posts.find(function(x) { return x.id === id; });
     let c = (p.comments || []).map(function(cm) {
-      return '<p><b>@' + cm.user + '</b> ' + cm.text + '</p>';
-    }).join('');
+  let audioHtml = cm.audio ? '<br><audio controls src="' + cm.audio + '" style="width:100%;margin-top:6px"></audio>' : '';
+  return '<p><b>@' + cm.user + '</b> ' + cm.text + audioHtml + '</p>';
+}).join('');
     let html = '';
     html += '<button class="btn gray" onclick="closePost()">← Back</button>';
     html += '<div class="feed-card"><b>' + p.name + '</b><p>' + (p.text || '') + '</p>';
