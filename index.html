@@ -1881,8 +1881,10 @@ function createGroupChat() { alert('Group chat - pick friends to add, coming soo
     html += '<div class="profile-ava ' + (current.isOwner ? 'owner' : '') + ' ' + (current.isGold ? 'gold' : '') + '" onclick="editProfile()">' + getAvatar(current, 86) + '</div>';
     html += '<div class="profile-stats">';
     html += '<div><b>' + myPosts.length + '</b><span>Posts</span></div>';
-    html += '<div><b>' + current.followers + '</b><span>Followers</span></div>';
-    html += '<div><b>' + current.following + '</b><span>Following</span></div>';
+    let followersCount = Array.isArray(current.followers) ? current.followers.length : (current.followers || 0);
+let followingCount = Array.isArray(current.following) ? current.following.length : (current.following || 0);
+html += '<div><b>' + followersCount + '</b><span>Followers</span></div>';
+html += '<div><b>' + followingCount + '</b><span>Following</span></div>';
     html += '</div>';
     html += '</div>';
 
