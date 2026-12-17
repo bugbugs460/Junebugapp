@@ -1341,7 +1341,7 @@ h += '<button onclick="likePost(' + p.id + ',this)" style="background:none;borde
   save();
   renderFeed();
 }
-}function doubleTapLike(id) {
+function doubleTapLike(id) {
   let p = posts.find(function(x) { return x.id === id; });
   if (!p || !current) return;
   if (!p.likedBy) p.likedBy = [];
