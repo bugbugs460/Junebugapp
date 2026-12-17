@@ -1293,7 +1293,7 @@ try{ if(window.jbDB){ window.jbDB.ref('posts').on('value', function(s){ var v=s.
       let shouldLike = likedIds.indexOf(p.id) >= 0;
       let isLiked = p.likedBy.indexOf(current.user) >= 0;
       if (shouldLike && !isLiked) { p.likedBy.push(current.user); p.likes = (p.likes || 0) + 1; }
-      if (!shouldLike && isLiked) { p.likedBy.splice(p.likedBy.indexOf(current.user), 1); p.likes = Math.max(0, (p.likes || 0) - 1); }
+      
     });
   }
     let h = '';
