@@ -2082,16 +2082,52 @@ document.getElementById('modePost').style.opacity = mode === 'post' ? '1' : '0.5
 document.getElementById('modeStory').style.opacity = mode === 'story' ? '1' : '0.5';
 document.getElementById('modeLive').style.opacity = mode === 'live' ? '1' : '0.5';
 }
+let lastPhoto = null;
 function takePhoto() {
-if (cameraMode === 'live') { alert('Live coming soon'); return; }
-let video = document.getElementById('cameraVideo');
-let canvas = document.getElementById('cameraCanvas');
-canvas.width = video.videoWidth;
-canvas.height = video.videoHeight;
-canvas.getContext('2d').drawImage(video, 0, 0);
-let photo = canvas.toDataURL('image/jpeg');
-closeCamera();
-alert('Photo taken for ' + cameraMode.toUpperCase() + '!');
+  if (cameraMode === 'live') { alert('Live coming soon'); return; }
+  let video = document.getElementById('cameraVideo');
+  let canvas = document.getElementById('cameraCanvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  lastPhoto = canvas.toDataURL('image/jpeg');
+  closeCamera();
+  document.getElementById('previewImg').src = lastPhoto;
+  document.getElementById('previewCaption').value = '';
+  document.getElementById('previewModeLabel').textContent = cameraMode.toUpperCase();
+  document.getElementById('photoPreview').style.display = 'flex';
+}
+function cancelPhoto() {
+  document.getElementById('photoPreview').style.display = 'none';
+  lastPhoto = null;
+}
+function postPhoto() {
+  if (!lastPhoto) return;
+  let caption = document.getElementById('previewCaption').value || '';
+  if (cameraMode === 'story') {
+    // Try story system if you have one, otherwise post as a post
+    if (typeof stories !== 'undefined' && typeof addStory === 'function') {
+      addStory(lastPhoto, caption);
+    } else if (typeof stories !== 'undefined') {
+      stories.unshift({ id: Date.now(), user: currentUser, image: lastPhoto, text: caption, time: Date.now() });
+      if (typeof save === 'function') save();
+      if (typeof renderFeed === 'function') renderFeed();
+      if (typeof renderStories === 'function') renderStories();
+    } else {
+      // No story system yet - post it as a normal post with [STORY] so you can see it
+      posts.unshift({ id: Date.now(), user: currentUser, text: caption, image: lastPhoto, likes: [], comments: [] });
+      if (typeof save === 'function') save();
+      if (typeof renderFeed === 'function') renderFeed();
+    }
+    alert('Story posted!');
+  } else {
+    // POST mode - real Junebug post
+    posts.unshift({ id: Date.now(), user: currentUser, text: caption, image: lastPhoto, likes: [], comments: [] });
+    if (typeof save === 'function') save();
+    if (typeof renderFeed === 'function') renderFeed();
+  }
+  document.getElementById('photoPreview').style.display = 'none';
+  lastPhoto = null;
 }
 </script>
 <!-- CAMERA SCREEN -->
