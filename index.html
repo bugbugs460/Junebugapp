@@ -1481,6 +1481,8 @@ function recordVoiceNote(postId) {
   }
 
   function postActions(id) {
+     let post = posts.find(function(x){ return x.id === id; });
+if (!post) return;
     let html = '';
     html += '<h3>Post Options</h3>';
     html += '<button class="btn gray" onclick="closeAction()">Save Post</button>';
