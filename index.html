@@ -2054,4 +2054,97 @@ html += '<div><b>' + followingCount + '</b><span>Following</span></div>';
   renderIcons();
 </script>
 </body>
+   <!-- CAMERA SCREEN -->
+<div id="cameraScreen" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:black;z-index:9999;flex-direction:column;">
+  
+  <!-- Top bar -->
+  <div style="display:flex;justify-content:space-between;padding:15px;">
+    <button onclick="closeCamera()" style="color:white;background:none;border:none;font-size:22px;">✕</button>
+    <button onclick="flipCamera()" style="color:white;background:none;border:none;font-size:20px;">🔄</button>
+  </div>
+
+  <!-- Camera view -->
+  <video id="cameraVideo" autoplay playsinline style="flex:1;width:100%;object-fit:cover;"></video>
+  <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+  <!-- Bottom -->
+  <div style="padding:15px;background:black;">
+    <!-- Mode selector -->
+    <div style="display:flex;justify-content:center;gap:18px;color:white;margin-bottom:15px;font-size:14px;letter-spacing:1px;">
+      <span id="modePost" onclick="setCameraMode('post')" style="opacity:0.5;cursor:pointer;">POST</span>
+      <span id="modeStory" onclick="setCameraMode('story')" style="font-weight:bold;cursor:pointer;">STORY</span>
+      <span id="modeLive" onclick="setCameraMode('live')" style="opacity:0.5;cursor:pointer;">LIVE</span>
+    </div>
+
+    <!-- Capture button -->
+    <div style="display:flex;justify-content:center;align-items:center;">
+      <button onclick="takePhoto()" style="width:70px;height:70px;border-radius:50%;border:4px solid white;background:rgba(255,255,255,0.3);cursor:pointer;"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cameraMode = 'story';
+let cameraStream = null;
+let facingMode = 'environment';
+
+function openCreate() {
+  document.getElementById('cameraScreen').style.display = 'flex';
+  startCamera();
+}
+
+function closeCamera() {
+  document.getElementById('cameraScreen').style.display = 'none';
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(t => t.stop());
+  }
+}
+
+async function startCamera() {
+  try {
+    if (cameraStream) cameraStream.getTracks().forEach(t => t.stop());
+    cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facingMode }, audio: false });
+    document.getElementById('cameraVideo').srcObject = cameraStream;
+  } catch(e) {
+    alert('Camera needs permission. Allow camera to use this.');
+  }
+}
+
+function flipCamera() {
+  facingMode = facingMode === 'environment' ? 'user' : 'environment';
+  startCamera();
+}
+
+function setCameraMode(mode) {
+  cameraMode = mode;
+  document.getElementById('modePost').style.opacity = mode === 'post' ? '1' : '0.5';
+  document.getElementById('modePost').style.fontWeight = mode === 'post' ? 'bold' : 'normal';
+  document.getElementById('modeStory').style.opacity = mode === 'story' ? '1' : '0.5';
+  document.getElementById('modeStory').style.fontWeight = mode === 'story' ? 'bold' : 'normal';
+  document.getElementById('modeLive').style.opacity = mode === 'live' ? '1' : '0.5';
+  document.getElementById('modeLive').style.fontWeight = mode === 'live' ? 'bold' : 'normal';
+}
+
+function takePhoto() {
+  if (cameraMode === 'live') {
+    alert('Live coming soon - for now take a photo for Post / Story');
+    return;
+  }
+  let video = document.getElementById('cameraVideo');
+  let canvas = document.getElementById('cameraCanvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  let photo = canvas.toDataURL('image/jpeg');
+  closeCamera();
+  // Send photo to your existing create post / story
+  if (cameraMode === 'post') {
+    if (typeof openPostWithPhoto === 'function') openPostWithPhoto(photo);
+    else alert('Photo taken for POST! Now we need to connect it to your post box.');
+  } else {
+    if (typeof openStoryWithPhoto === 'function') openStoryWithPhoto(photo);
+    else alert('Photo taken for STORY! Now we need to connect it to your story box.');
+  }
+}
+</script>
 </html>
