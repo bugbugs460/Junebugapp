@@ -1492,7 +1492,13 @@ function recordVoiceNote(postId) {
     document.getElementById('actionSheet').style.display = 'block';
     document.getElementById('actionOverlay').style.display = 'block';
   }
-
+  function deletePost(id) {
+  posts = posts.filter(function(x){ return x.id !== id; });
+  save();
+  closeAction();
+  renderFeed();
+  alert('Post deleted');
+}
   function closeAction() {
     document.getElementById('actionSheet').style.display = 'none';
     document.getElementById('actionOverlay').style.display = 'none';
