@@ -1493,6 +1493,16 @@ function recordVoiceNote(postId) {
     document.getElementById('actionOverlay').style.display = 'block';
   }
   function deletePost(id) {
+  var post = posts.find(function(x){ return x.id === id; });
+  if (!post) return;
+
+  // STOP - not your post, don't delete
+  if (post.user !== currentUser) {
+    alert('You can only delete your own posts');
+    closeAction();
+    return;
+  }
+
   posts = posts.filter(function(x){ return x.id !== id; });
   save();
   closeAction();
