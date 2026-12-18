@@ -1485,6 +1485,7 @@ function recordVoiceNote(postId) {
     html += '<h3>Post Options</h3>';
     html += '<button class="btn gray" onclick="closeAction()">Save Post</button>';
     html += '<button class="btn gray" onclick="closeAction()">Copy Link</button>';
+    html += '<button class="btn red" onclick="deletePost(' + id + ')">Delete Post</button>'; 
     html += '<button class="btn red" onclick="reportPost(' + id + ')">Report</button>';
     html += '<button class="btn gray" onclick="closeAction()">Cancel</button>';
     document.getElementById('actionSheet').innerHTML = html;
