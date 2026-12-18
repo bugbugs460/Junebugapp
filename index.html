@@ -877,19 +877,10 @@ try {
     <div class="stories" id="stories"></div>
     <div class="post-box">
       <input type="text" id="postText" placeholder="What's real today? (No AI, just you)" />
-      <input type="file" id="postFile" accept="image/*,video/*,audio/*" onchange="previewPostFile(this)" />
-      <img id="photoPreview" />
-      <div style="display:flex;gap:8px">
-        <button class="btn yellow" style="flex:1" onclick="createPost()">Post</button>
-        <button class="btn gray" style="flex:1" onclick="openCreator()">🎬 Create</button>
       </div>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <button class="btn gray" onclick="goLive()">🔴 Go Live</button>
-        <button class="btn gray" onclick="showPage('reelsPage')">🎞️ Reels</button>
-      </div>
-    </div>
-    <div id="feed"></div>
-  </div>
+<div id="feed"></div>
+</div>
+      
 
   <!-- SEARCH -->
   <div id="searchPage" class="page">
