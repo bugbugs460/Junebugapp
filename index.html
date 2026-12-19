@@ -1102,13 +1102,12 @@ async function signup() {
     user.uid = result.user.uid;
      await result.user.sendEmailVerification();
 
-    users.push(user);
-    current = user;
+        users.push(user);
     save();
-    enterApp();
-
-    alert('Welcome to Junebug, ' + n + '! 🎉');
-
+    await window.auth.signOut();
+    showLogin();
+    alert('Check your Gmail! We sent you a verification link. Click it, then Login.');
+    return;
   } catch(err) {
     alert('Signup failed: ' + err.message);
   }
