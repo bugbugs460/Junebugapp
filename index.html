@@ -1844,25 +1844,76 @@ function createGroupChat() { alert('Group chat - pick friends to add, coming soo
   if (!u) return;
   let userPosts = posts.filter(function(p) { return p.user === username; });
   let isFollowing = current && current.following && current.following.indexOf(username) !== -1;
+  let followersCount = Array.isArray(u.followers) ? u.followers.length : (u.followers || 0);
+  let followingCount = Array.isArray(u.following) ? u.following.length : (u.following || 0);
+  let userStories = storiesData.filter(function(s) { return s.user === username; });
+
   let html = '';
-  html += '<button class="btn gray" onclick="closeUserProfile()">← Back</button>';
-  html += '<div style="text-align:center;padding:20px">';
-  html += '<div style="width:90px;height:90px;margin:0 auto;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden">' + (u.avatar ? '<img src="' + u.avatar + '" style="width:100%;height:100%;object-fit:cover">' : '👤') + '</div>';
-  html += '<h2>' + u.name + '</h2>';
-  html += '<p>@' + u.user + '</p>';
-  html += '<p>' + (u.bio || '') + '</p>';
-  html += '<p style="color:#666;font-size:14px">' + userPosts.length + ' posts • ' + (u.followers ? u.followers.length : 0) + ' followers • ' + (u.following ? u.following.length : 0) + ' following</p>';
-  html += '<button class="btn" onclick="followUser(\'' + username + '\')" style="margin:5px">' + (isFollowing ? 'Following ✓' : 'Follow') + '</button>';
-  html += '<button class="btn gray" onclick="openChat(\'' + username + '\')" style="margin:5px">Message</button>';
+  html += '<div style="background:#0B0B0B;min-height:100vh;color:white;padding-bottom:20px">';
+
+  // TOP BAR - like Instagram: <- username ...
+  html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;background:#0B0B0B;z-index:2">';
+  html += '<div style="display:flex;align-items:center;gap:12px"><button onclick="closeUserProfile()" style="background:none;border:none;color:white;font-size:24px;padding:0">‹</button><b style="font-size:18px">_' + u.user + '_</b></div>';
+  html += '<button onclick="postActions(0)" style="background:none;border:none;color:white;font-size:22px">...</button>';
   html += '</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;padding:2px">';
-  userPosts.forEach(function(p) {
-    html += '<div style="aspect-ratio:1;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;padding:6px;text-align:center">' + (p.text || '📷') + '</div>';
+
+  // HEADER - pic left, name + stats right
+  html += '<div style="display:flex;gap:16px;align-items:flex-start;padding:0 16px">';
+  html += '<div style="width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#FFD400,#FF3B30,#A855F7);flex-shrink:0"><div style="width:100%;height:100%;border-radius:50%;background:#0B0B0B;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center">' + getAvatar(u, 82) + '</div></div>';
+  html += '<div style="flex:1;padding-top:4px">';
+  html += '<b style="font-size:16px">' + u.name + '</b>';
+  if (u.isOwner) html += ' <span class="badge">👑 OWNER</span>';
+  if (u.isGold) html += ' <span class="badge">GOLD</span>';
+  html += '<div style="display:flex;gap:18px;margin-top:10px;text-align:left">';
+  html += '<div><b style="font-size:16px;display:block">' + userPosts.length + '</b><span style="font-size:13px">posts</span></div>';
+  html += '<div><b style="font-size:16px;display:block">' + followersCount.toLocaleString() + '</b><span style="font-size:13px">followers</span></div>';
+  html += '<div><b style="font-size:16px;display:block">' + followingCount.toLocaleString() + '</b><span style="font-size:13px">following</span></div>';
+  html += '</div></div></div>';
+
+  // BIO
+  html += '<div style="padding:12px 16px 0"><div style="font-size:14px;line-height:1.4">' + (u.bio || 'Real person. No AI. 🌟') + '</div>';
+  html += '<div style="display:inline-block;background:#1E1E1E;border-radius:20px;padding:5px 10px;font-size:12px;margin-top:8px;color:#ddd">◎ @' + u.user + ' • ' + userPosts.length + ' new</div></div>';
+
+  // BUTTONS - Follow + Message
+  if (current && current.user !== username) {
+    html += '<div style="display:flex;gap:8px;padding:12px 16px">';
+    html += '<button onclick="followUser(\'' + username + '\')" style="flex:1;background:' + (isFollowing ? '#2a2a2a' : '#FFD400') + ';color:' + (isFollowing ? 'white' : 'black') + ';border:none;padding:10px;border-radius:10px;font-weight:800;font-size:15px">' + (isFollowing ? 'Following ✓' : 'Follow') + '</button>';
+    html += '<button onclick="openChat(\'' + username + '\')" style="flex:1;background:#2a2a2a;color:white;border:none;padding:10px;border-radius:10px;font-weight:800;font-size:15px">Message</button>';
+    html += '<button onclick="followUser(\'' + username + '\')" style="width:42px;background:#2a2a2a;color:white;border:none;border-radius:10px;font-size:18px">👤+</button>';
+    html += '</div>';
+  }
+
+  // HIGHLIGHTS - circles from their stories
+  html += '<div style="display:flex;gap:14px;overflow-x:auto;padding:4px 16px">';
+  if (userStories.length === 0) {
+    html += '<div style="text-align:center"><div style="width:64px;height:64px;border-radius:50%;border:2px solid #333;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:24px">✨</div><div style="font-size:12px;margin-top:4px">Highlights</div></div>';
+  }
+  userStories.slice(0, 5).forEach(function(s) {
+    html += '<div style="text-align:center;flex-shrink:0" onclick="viewStory(' + s.id + ')"><div style="width:64px;height:64px;border-radius:50%;border:2px solid #333;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center">' + (s.img ? '<img src="' + s.img + '" style="width:100%;height:100%;object-fit:cover">' : getAvatar(u, 60)) + '</div><div style="font-size:12px;margin-top:4px;max-width:70px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">' + (s.text || 'Story').substring(0, 12) + '</div></div>';
   });
   html += '</div>';
-  if (userPosts.length === 0) {
-    html += '<p style="text-align:center;color:#888;padding:20px">No posts yet</p>';
-  }
+
+  // TABS - grid / reels
+  html += '<div style="display:flex;border-top:1px solid #222;margin-top:10px">';
+  html += '<div style="flex:1;text-align:center;padding:12px;font-size:20px;border-bottom:2px solid white">▦</div>';
+  html += '<div style="flex:1;text-align:center;padding:12px;font-size:20px;color:#888">▶</div>';
+  html += '<div style="flex:1;text-align:center;padding:12px;font-size:20px;color:#888">⇄</div>';
+  html += '<div style="flex:1;text-align:center;padding:12px;font-size:20px;color:#888">👤</div>';
+  html += '</div>';
+
+  // POSTS GRID - like Instagram with views
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px">';
+  userPosts.forEach(function(p) {
+    if (p.img) {
+      html += '<div onclick="openPost(' + p.id + ')" style="aspect-ratio:3/4;background:#222;position:relative;overflow:hidden"><img src="' + p.img + '" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;bottom:6px;left:6px;font-size:12px;font-weight:700;text-shadow:0 1px 4px black">👁 ' + (p.likes || 0) + '</div></div>';
+    } else {
+      html += '<div onclick="openPost(' + p.id + ')" style="aspect-ratio:3/4;background:#1a1a1a;display:flex;align-items:center;justify-content:center;padding:8px;font-size:12px;text-align:center;position:relative"><div>' + (p.text || '📝').substring(0, 60) + '</div><div style="position:absolute;bottom:6px;left:6px;font-size:12px">👁 ' + (p.likes || 0) + '</div></div>';
+    }
+  });
+  html += '</div>';
+  if (userPosts.length === 0) html += '<p style="text-align:center;color:#888;padding:20px">No posts yet</p>';
+  html += '</div>';
+
   document.getElementById('userProfileViewer').innerHTML = html;
   document.getElementById('userProfileViewer').style.display = 'block';
 }
