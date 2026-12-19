@@ -1662,8 +1662,12 @@ if (!post) return;
   let totalUnread = 0;
   let q = (filterText || '').toLowerCase();
   users.filter(function(u) { return u.user !== current.user; }).filter(function(u) {
-    if (!q) return true;
-    return u.user.toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q);
+        let key2 = [current.user, u.user].sort().join('_');
+    let msgs2 = chats[key2] || [];
+    if (q) {
+      return u.user.toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q);
+    }
+    return msgs2.length > 0;
   }).forEach(function(u) {
     let key = [current.user, u.user].sort().join('_');
     let msgs = chats[key] || [];
