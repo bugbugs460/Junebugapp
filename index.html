@@ -1853,13 +1853,13 @@ function createGroupChat() { alert('Group chat - pick friends to add, coming soo
 
   // TOP BAR - like Instagram: <- username ...
   html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;background:#0B0B0B;z-index:2">';
-  html += '<div style="display:flex;align-items:center;gap:12px"><button onclick="closeUserProfile()" style="background:none;border:none;color:white;font-size:24px;padding:0">‹</button><b style="font-size:18px">_' + u.user + '_</b></div>';
+  html += '<div style="display:flex;align-items:center;gap:12px"><button onclick="closeUserProfile()" style="background:none;border:none;color:white;font-size:24px;padding:0">‹</button><b style="font-size:18px">' + u.user + '</b></div>';
   html += '<button onclick="postActions(0)" style="background:none;border:none;color:white;font-size:22px">...</button>';
   html += '</div>';
 
   // HEADER - pic left, name + stats right
   html += '<div style="display:flex;gap:16px;align-items:flex-start;padding:0 16px">';
-  html += '<div style="width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#FFD400,#FF3B30,#A855F7);flex-shrink:0"><div style="width:100%;height:100%;border-radius:50%;background:#0B0B0B;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center">' + getAvatar(u, 82) + '</div></div>';
+  html += '<div style="width:88px;height:88px;border-radius:50%;background:#222;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + getAvatar(u, 82) + '</div>';
   html += '<div style="flex:1;padding-top:4px">';
   html += '<b style="font-size:16px">' + u.name + '</b>';
   if (u.isOwner) html += ' <span class="badge">👑 OWNER</span>';
