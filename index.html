@@ -1114,17 +1114,33 @@ async function signup() {
 }
 
 
-  function login() {
-    let u = document.getElementById('liUser').value.trim().toLowerCase();
-    let p = document.getElementById('liPass').value;
-    let f = users.find(function(x) { return ((x.user && x.user.toLowerCase() === u) || (x.email && x.email.toLowerCase() === u)) && x.pass === p; });
-    if (!f) {
-      alert('Wrong username or passcode');
+  async function login() {
+  let u = document.getElementById('liUser').value.trim().toLowerCase();
+  let p = document.getElementById('liPass').value;
+  let f = users.find(function(x) { return ((x.user && x.user.toLowerCase() === u) || (x.email && x.email.toLowerCase() === u)) && x.pass === p; });
+  if (!f) {
+    alert('Wrong username or passcode');
+    return;
+  }
+
+  // Check Gmail verification with Firebase
+  try {
+    let result = await window.auth.signInWithEmailAndPassword(f.email, p);
+    await result.user.reload();
+    if (!result.user.emailVerified) {
+      await result.user.sendEmailVerification();
+      await window.auth.signOut();
+      alert('You must verify your email first! Check your Gmail - we sent the link again. Click it, then Login.');
       return;
     }
-    current = f;
-    enterApp();
+  } catch(err) {
+    alert('Login failed: ' + err.message);
+    return;
   }
+
+  current = f;
+  enterApp();
+}
 
   function forgot() {
     let e = prompt('Enter your email to reset:');
