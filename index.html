@@ -1229,6 +1229,7 @@ async function signup() {
     h += '</div>';
 
     storiesData.forEach(function(s) {
+       if (s.user === current.user) return;
       let su = getUserByName(s.user);
       h += '<div class="story" onclick="openStory(' + s.id + ')">';
       h += '<div class="story-circle">';
