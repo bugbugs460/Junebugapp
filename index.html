@@ -1230,7 +1230,7 @@ async function signup() {
 
     storiesData.forEach(function(s) {
       let su = getUserByName(s.user);
-      h += '<div class="story" onclick="viewStory(' + s.id + ')">';
+      h += '<div class="story" onclick="openStory(' + s.id + ')">';
       h += '<div class="story-circle">';
       if (su && su.photo) {
         h += '<img src="' + su.photo + '">';
