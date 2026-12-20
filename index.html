@@ -1412,6 +1412,7 @@ function doubleTapLike(id) {
 
   function openPost(id) {
     let p = posts.find(function(x) { return x.id === id; });
+     if (p.img && !p.video) { return; }
     let c = (p.comments || []).map(function(cm) {
   let audioHtml = cm.audio ? '<br><audio controls src="' + cm.audio + '" style="width:100%;margin-top:6px"></audio>' : '';
   return '<p><b>@' + cm.user + '</b> ' + cm.text + audioHtml + '</p>';
