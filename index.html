@@ -1254,7 +1254,7 @@ async function signup() {
   }
 
   function openStory(id) {
-  let s = stories.find(function(x) { return x.id === id; });
+  let s = storiesData.find(function(x) { return x.id === id; });
   if (!s) return;
 
   // Add a view
