@@ -1420,6 +1420,7 @@ function saveStory(id) {
 function deleteStory(id) {
   if (!confirm('Delete this story?')) return;
   storiesData = storiesData.filter(function(x) { return x.id !== id; });
+  save();
   closeStoryMenu();
   closeStory();
   renderStories();
