@@ -1408,7 +1408,7 @@ function closeStoryMenu() {
 }
 
 function saveStory(id) {
-  let s = stories.find(function(x) { return x.id === id; });
+  let s = storiesData.find(function(x) { return x.id === id; });
   let a = document.createElement('a');
   a.href = s.video || s.img;
   a.download = 'junebug-story';
@@ -1419,7 +1419,7 @@ function saveStory(id) {
 
 function deleteStory(id) {
   if (!confirm('Delete this story?')) return;
-  stories = stories.filter(function(x) { return x.id !== id; });
+  storiesData = storiesData.filter(function(x) { return x.id !== id; });
   closeStoryMenu();
   closeStory();
   renderStories();
@@ -1431,7 +1431,7 @@ function sendStoryToFriends(id) {
 }
 
 function showStoryViews(id) {
-  let s = stories.find(function(x) { return x.id === id; });
+  let s = storiesData.find(function(x) { return x.id === id; });
   alert(s.views.length + ' people viewed your story: ' + s.views.join(', '));
 }
 
