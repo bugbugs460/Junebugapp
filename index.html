@@ -1247,12 +1247,95 @@ async function signup() {
   }
 
   function addStory() {
-    let t = prompt('What is your story? (text)');
-    if (!t) return;
-    storiesData.unshift({ id: Date.now(), user: current.user, text: t, img: '' });
-    save();
-    renderStories();
+  let mine = storiesData.find(function(x) { return x.user === current.user; });
+  if (mine) { openStory(mine.id); return; }
+
+  // Build Instagram-style Add to Story sheet
+  let html = '<div id="addStorySheet" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:10000;display:flex;flex-direction:column;color:#fff;">';
+  // Top bar
+  html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px;">';
+  html += '<button onclick="closeAddStory()" style="background:none;border:none;color:#fff;font-size:24px;">✕</button>';
+  html += '<b>Add to story</b>';
+  html += '<button style="background:none;border:none;color:#fff;font-size:22px;">⚙️</button>';
+  html += '</div>';
+  // Top options - ONLY Music
+  html += '<div style="display:flex;gap:10px;padding:0 12px;">';
+  html += '<div onclick="addStoryMusic()" style="flex:1;background:#1a1a1a;border-radius:12px;padding:16px;text-align:center;">🎵<br><b>Music</b></div>';
+  html += '<div onclick="openStoryCamera()" style="flex:1;background:#1a1a1a;border-radius:12px;padding:16px;text-align:center;">📷<br><b>Camera</b></div>';
+  html += '<div onclick="openStoryFilePicker()" style="flex:1;background:#1a1a1a;border-radius:12px;padding:16px;text-align:center;">🖼️<br><b>Recents</b></div>';
+  html += '</div>';
+  // Recents label
+  html += '<div style="display:flex;justify-content:space-between;padding:16px 12px 8px;"><b>Recents ∨</b><button style="background:#222;color:#fff;border:none;padding:6px 12px;border-radius:20px;">▣ Select</button></div>';
+  // Recents grid - show your old post photos as recents
+  html += '<div style="flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;padding:0 2px;">';
+  html += '<div onclick="openStoryCamera()" style="aspect-ratio:1;background:#222;display:flex;align-items:center;justify-content:center;font-size:40px;">📷</div>';
+  let recents = posts.filter(function(p) { return p.user === current.user && p.img; }).slice(0, 8);
+  recents.forEach(function(p) {
+    html += '<img src="' + p.img + '" onclick="postStoryFromImg(\'' + p.img + '\')" style="width:100%;aspect-ratio:1;object-fit:cover;">';
+  });
+  // If no recents, show empty slots that open picker
+  for (let i = recents.length; i < 8; i++) {
+    html += '<div onclick="openStoryFilePicker()" style="aspect-ratio:1;background:#111;display:flex;align-items:center;justify-content:center;color:#555;font-size:28px;">+</div>';
   }
+  html += '</div>';
+  // Bottom bar like Instagram
+  html += '<div style="display:flex;justify-content:space-around;padding:14px;background:#000;border-top:1px solid #222;font-size:12px;color:#aaa;"><span onclick="openStoryCamera()">Camera</span><span>Story</span><span>Reel</span><span>Live</span></div>';
+  html += '</div>';
+
+  document.body.insertAdjacentHTML('beforeend', html);
+}
+
+function closeAddStory() {
+  let s = document.getElementById('addStorySheet');
+  if (s) s.remove();
+}
+
+function openStoryCamera() {
+  openStoryFilePicker();
+}
+
+function openStoryFilePicker() {
+  let input = document.getElementById('storyFileInput');
+  if (!input) {
+    input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*,video/*';
+    input.id = 'storyFileInput';
+    input.style.display = 'none';
+    input.onchange = function() {
+      let file = input.files[0];
+      if (!file) return;
+      let reader = new FileReader();
+      reader.onload = function(e) {
+        let isVideo = file.type.indexOf('video') !== -1;
+        let newStory = { id: Date.now(), user: current.user, time: 'now', img: '', video: '' };
+        if (isVideo) { newStory.video = e.target.result; } else { newStory.img = e.target.result; }
+        storiesData.unshift(newStory);
+        save();
+        closeAddStory();
+        renderStories();
+        openStory(newStory.id);
+      };
+      reader.readAsDataURL(file);
+    };
+    document.body.appendChild(input);
+  }
+  input.click();
+}
+
+function postStoryFromImg(img) {
+  let newStory = { id: Date.now(), user: current.user, time: 'now', img: img, video: '' };
+  storiesData.unshift(newStory);
+  save();
+  closeAddStory();
+  renderStories();
+  openStory(newStory.id);
+}
+
+function addStoryMusic() {
+  alert('Music coming soon - pick a photo first, then add music!');
+  openStoryFilePicker();
+}
 
   function openStory(id) {
   let s = storiesData.find(function(x) { return x.id === id; });
