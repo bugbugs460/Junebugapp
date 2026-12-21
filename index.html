@@ -875,9 +875,18 @@ try {
   <!-- HOME -->
   <div id="homePage" class="page active">
     <div class="stories" id="stories"></div>
-    <div class="post-box">
-      <input type="text" id="postText" placeholder="What's real today? (No AI, just you)" />
-      </div>
+    <div class="post-box" style="padding:12px;">
+  <input type="text" id="postText" placeholder="What's buzzin?" oninput="onPostInput()" style="width:100%;padding:12px;border-radius:12px;border:none;outline:none;font-size:16px;" />
+  <div id="mediaPreview" style="margin-top:8px;"></div>
+  <div style="display:flex;align-items:center;gap:16px;margin-top:10px;">
+    <button onclick="startVoicePost()" style="background:none;border:none;font-size:24px;">🎤</button>
+    <button onclick="document.getElementById('postMediaInput').click()" style="background:none;border:none;font-size:24px;">🖼️</button>
+    <input type="file" id="postMediaInput" accept="image/*,video/*" style="display:none" onchange="handlePostMedia(this)" />
+    <div style="flex:1"></div>
+    <button id="postBtn" onclick="doNewPost()" style="display:none;background:#FFD700;color:black;border:none;padding:8px 18px;border-radius:20px;font-weight:bold;">Post</button>
+  </div>
+  <div id="voiceStatus" style="font-size:13px;margin-top:6px;color:#FFD700;"></div>
+</div>
 <div id="feed"></div>
 </div>
       
